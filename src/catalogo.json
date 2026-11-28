@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-28T17:54:29.054Z",
+  "versao": "2026-11-28T19:16:36.681Z",
   "grupos": {
     "1": "Conhecimentos básicos",
     "2": "Conhecimentos complementares",
@@ -10,6 +10,7 @@
     "1.4": "Administração pública e fundamentos de políticas públicas",
     "2.1": "Fundamentos de governança, riscos e integridade pública e privada",
     "2.2": "Fundamentos de transparência, ouvidoria e participação social",
+    "2.3": "Fundamentos de direito público aplicado, controle e responsabilização",
     "3.1": "Engenharia de software e programação",
     "3.2": "Arquitetura e integração de sistemas",
     "3.3": "Persistência, integração e proteção de dados",
@@ -400,6 +401,17 @@
       "txt": "aula_2.2.5_integridade_da_informacao_e_comunicacao_roteiro_audio.txt",
       "mp3": "aula_2.2.5_integridade_da_informacao_e_comunicacao_roteiro_audio.mp3",
       "mp3Bytes": 15451056
+    },
+    {
+      "id": "aula_2.3.1_decisao_administrativa_roteiro_audio",
+      "item": "2.3.1",
+      "parte": null,
+      "titulo": "Decisão administrativa",
+      "modulo": "2",
+      "secao": "2.3",
+      "txt": "aula_2.3.1_decisao_administrativa_roteiro_audio.txt",
+      "mp3": "aula_2.3.1_decisao_administrativa_roteiro_audio.mp3",
+      "mp3Bytes": 19986768
     },
     {
       "id": "aula_3.1.1_problemas_e_requisitos",
