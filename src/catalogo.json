@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-28T21:03:47.016Z",
+  "versao": "2026-11-28T23:47:10.167Z",
   "grupos": {
     "1": "Conhecimentos básicos",
     "2": "Conhecimentos complementares",
@@ -434,6 +434,17 @@
       "txt": "aula_2.3.3_funcoes_de_controle_e_melhoria_da_gestao_roteiro_audio.txt",
       "mp3": "aula_2.3.3_funcoes_de_controle_e_melhoria_da_gestao_roteiro_audio.mp3",
       "mp3Bytes": 18161712
+    },
+    {
+      "id": "aula_2.3.4_responsabilizacao_em_nivel_introdutorio_roteiro_audio",
+      "item": "2.3.4",
+      "parte": null,
+      "titulo": "Responsabilização em nível introdutório",
+      "modulo": "2",
+      "secao": "2.3",
+      "txt": "aula_2.3.4_responsabilizacao_em_nivel_introdutorio_roteiro_audio.txt",
+      "mp3": "aula_2.3.4_responsabilizacao_em_nivel_introdutorio_roteiro_audio.mp3",
+      "mp3Bytes": 19296000
     },
     {
       "id": "aula_3.1.1_problemas_e_requisitos",
