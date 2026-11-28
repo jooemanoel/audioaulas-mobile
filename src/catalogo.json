@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-28T16:10:36.736Z",
+  "versao": "2026-11-28T17:54:29.054Z",
   "grupos": {
     "1": "Conhecimentos básicos",
     "2": "Conhecimentos complementares",
@@ -389,6 +389,17 @@
       "txt": "aula_2.2.4_participacao_e_melhoria_de_servicos_roteiro_audio.txt",
       "mp3": "aula_2.2.4_participacao_e_melhoria_de_servicos_roteiro_audio.mp3",
       "mp3Bytes": 18039744
+    },
+    {
+      "id": "aula_2.2.5_integridade_da_informacao_e_comunicacao_roteiro_audio",
+      "item": "2.2.5",
+      "parte": null,
+      "titulo": "Integridade da informação e comunicação",
+      "modulo": "2",
+      "secao": "2.2",
+      "txt": "aula_2.2.5_integridade_da_informacao_e_comunicacao_roteiro_audio.txt",
+      "mp3": "aula_2.2.5_integridade_da_informacao_e_comunicacao_roteiro_audio.mp3",
+      "mp3Bytes": 15451056
     },
     {
       "id": "aula_3.1.1_problemas_e_requisitos",
