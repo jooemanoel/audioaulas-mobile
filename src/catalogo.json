@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-29T18:15:51.242Z",
+  "versao": "2026-11-29T23:09:55.147Z",
   "grupos": {
     "1": "Conhecimentos básicos",
     "2": "Conhecimentos complementares",
@@ -513,6 +513,17 @@
       "txt": "aula_2.5.1_proposito_servicos_e_papeis_roteiro_audio.txt",
       "mp3": "aula_2.5.1_proposito_servicos_e_papeis_roteiro_audio.mp3",
       "mp3Bytes": 15846048
+    },
+    {
+      "id": "aula_2.5.2_ciclo_do_trabalho_roteiro_audio",
+      "item": "2.5.2",
+      "parte": null,
+      "titulo": "Ciclo do trabalho",
+      "modulo": "2",
+      "secao": "2.5",
+      "txt": "aula_2.5.2_ciclo_do_trabalho_roteiro_audio.txt",
+      "mp3": "aula_2.5.2_ciclo_do_trabalho_roteiro_audio.mp3",
+      "mp3Bytes": 17551152
     },
     {
       "id": "aula_3.1.1_problemas_e_requisitos",
