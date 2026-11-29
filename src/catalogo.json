@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-29T00:22:15.892Z",
+  "versao": "2026-11-29T03:35:43.896Z",
   "grupos": {
     "1": "Conhecimentos básicos",
     "2": "Conhecimentos complementares",
@@ -11,6 +11,7 @@
     "2.1": "Fundamentos de governança, riscos e integridade pública e privada",
     "2.2": "Fundamentos de transparência, ouvidoria e participação social",
     "2.3": "Fundamentos de direito público aplicado, controle e responsabilização",
+    "2.4": "Fundamentos de evidências, dados e inteligência artificial",
     "3.1": "Engenharia de software e programação",
     "3.2": "Arquitetura e integração de sistemas",
     "3.3": "Persistência, integração e proteção de dados",
@@ -456,6 +457,17 @@
       "txt": "aula_2.3.5_protecao_e_encaminhamento_roteiro_audio.txt",
       "mp3": "aula_2.3.5_protecao_e_encaminhamento_roteiro_audio.mp3",
       "mp3Bytes": 13060080
+    },
+    {
+      "id": "aula_2.4.1_perguntas_e_fontes_roteiro_audio",
+      "item": "2.4.1",
+      "parte": null,
+      "titulo": "Perguntas e fontes",
+      "modulo": "2",
+      "secao": "2.4",
+      "txt": "aula_2.4.1_perguntas_e_fontes_roteiro_audio.txt",
+      "mp3": "aula_2.4.1_perguntas_e_fontes_roteiro_audio.mp3",
+      "mp3Bytes": 15297120
     },
     {
       "id": "aula_3.1.1_problemas_e_requisitos",
