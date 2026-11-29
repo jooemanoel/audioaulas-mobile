@@ -16,11 +16,18 @@ const DESTINO = join(RAIZ, "src/catalogo.json");
 
 const NOME_AULA = /^aula_(\d+\.\d+\.\d+)_(.+)\.txt$/;
 
+// Siglas que continuam em maiúsculas quando um título todo em maiúsculas é convertido.
+const SIGLAS = ["CGU", "TCU", "SFC", "AFFC", "SQL", "LGPD"];
+
 /** "ESTADO, DEMOCRACIA E CIÊNCIA POLÍTICA:" → "Estado, democracia e ciência política" */
 function frase(texto) {
   // "CONHECIMENTOS ESPECÍFICOS - CARGO 4: ..." fica só com a parte antes do traço.
   const t = texto.split(/\s[-–]\s/)[0].trim().replace(/[:.]+$/, "").trim();
-  const minusculo = t === t.toUpperCase() ? t.toLocaleLowerCase("pt-BR") : t;
+  let minusculo = t;
+  if (t === t.toUpperCase()) {
+    minusculo = t.toLocaleLowerCase("pt-BR");
+    for (const s of SIGLAS) minusculo = minusculo.replace(new RegExp(`\\b${s.toLowerCase()}\\b`, "g"), s);
+  }
   return minusculo.charAt(0).toLocaleUpperCase("pt-BR") + minusculo.slice(1);
 }
 
