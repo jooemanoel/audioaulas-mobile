@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-29T04:06:44.045Z",
+  "versao": "2026-11-29T13:35:52.829Z",
   "grupos": {
     "1": "Conhecimentos básicos",
     "2": "Conhecimentos complementares",
@@ -479,6 +479,17 @@
       "txt": "aula_2.4.2_leitura_de_dados_e_indicadores_roteiro_audio.txt",
       "mp3": "aula_2.4.2_leitura_de_dados_e_indicadores_roteiro_audio.mp3",
       "mp3Bytes": 17104896
+    },
+    {
+      "id": "aula_2.4.3_inferencias_e_erros_de_raciocinio_roteiro_audio",
+      "item": "2.4.3",
+      "parte": null,
+      "titulo": "Inferências e erros de raciocínio",
+      "modulo": "2",
+      "secao": "2.4",
+      "txt": "aula_2.4.3_inferencias_e_erros_de_raciocinio_roteiro_audio.txt",
+      "mp3": "aula_2.4.3_inferencias_e_erros_de_raciocinio_roteiro_audio.mp3",
+      "mp3Bytes": 16854912
     },
     {
       "id": "aula_3.1.1_problemas_e_requisitos",
