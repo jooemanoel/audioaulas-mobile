@@ -1,5 +1,5 @@
 {
-  "versao": "2026-11-30T00:24:10.732Z",
+  "versao": "2026-11-30T02:39:22.024Z",
   "grupos": {
     "1": "Conhecimentos básicos",
     "2": "Conhecimentos complementares",
@@ -546,6 +546,17 @@
       "txt": "aula_2.5.4_comunicacao_e_acompanhamento_roteiro_audio.txt",
       "mp3": "aula_2.5.4_comunicacao_e_acompanhamento_roteiro_audio.mp3",
       "mp3Bytes": 16551648
+    },
+    {
+      "id": "aula_2.5.5_integracao_entre_funcoes_da_cgu_roteiro_audio",
+      "item": "2.5.5",
+      "parte": null,
+      "titulo": "Integração entre funções da CGU",
+      "modulo": "2",
+      "secao": "2.5",
+      "txt": "aula_2.5.5_integracao_entre_funcoes_da_cgu_roteiro_audio.txt",
+      "mp3": "aula_2.5.5_integracao_entre_funcoes_da_cgu_roteiro_audio.mp3",
+      "mp3Bytes": 15482880
     },
     {
       "id": "aula_3.1.1_problemas_e_requisitos",
