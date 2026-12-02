@@ -69,9 +69,14 @@ function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConc
   const [mostrarResumo, setMostrarResumo] = useState(false);
   const [resumo, setResumo] = useState(null);
   const [erroResumo, setErroResumo] = useState(null);
+  const [formatadoTexto, setFormatadoTexto] = useState(null);
+  const [erroFormatado, setErroFormatado] = useState(null);
   const temAudio = situacao === "baixada" || situacao === "desatualizada";
   const modoVoz = !temAudio && (usarVoz || !aula.mp3);
-  const precisaTexto = modoVoz || mostrarTexto;
+  // Com aula.md, "Mostrar texto" mostra o texto formatado; a voz do aparelho continua lendo o roteiro.
+  const formatado = !!aula.urlTexto && !modoVoz;
+  const precisaTexto = modoVoz || (mostrarTexto && !formatado);
+  const precisaFormatado = mostrarTexto && formatado;
   const pars = useMemo(() => (texto ? dividir(texto) : []), [texto]);
 
   // Carrega o texto quando ele é necessário (leitura em voz ou "Mostrar texto").
@@ -85,6 +90,17 @@ function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConc
       vivo = false;
     };
   }, [precisaTexto, texto, aula]);
+
+  useEffect(() => {
+    if (!precisaFormatado || formatadoTexto != null) return;
+    let vivo = true;
+    aulaEmTexto(aula)
+      .then((t) => vivo && setFormatadoTexto(t))
+      .catch((err) => vivo && setErroFormatado(err?.message || String(err)));
+    return () => {
+      vivo = false;
+    };
+  }, [precisaFormatado, formatadoTexto, aula]);
 
   // Baixa o resumo na primeira vez que ele é aberto (depois fica no aparelho).
   useEffect(() => {
@@ -177,7 +193,10 @@ function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConc
             }}
           />
         ) : null}
-        {!modoVoz ? <Botao secundario compacto titulo={mostrarTexto ? "Ocultar texto" : "Mostrar texto"} onPress={() => setMostrarTexto((m) => !m)} /> : null}
+        {!modoVoz ? <Botao secundario compacto titulo={mostrarTexto ? "Ocultar texto" : "Mostrar texto"} onPress={() => {
+              setErroFormatado(null);
+              setMostrarTexto((m) => !m);
+            }} /> : null}
         <Botao secundario compacto titulo={p?.concluida ? "Marcar como não concluída" : "Marcar como concluída"} onPress={() => aoConcluida(!p?.concluida)} />
         {temAudio ? (
           <Botao
@@ -197,7 +216,11 @@ function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConc
       {mostrarResumo && erroResumo ? <Mensagem>{erroResumo}</Mensagem> : null}
       {mostrarResumo && !resumo && !erroResumo ? <ActivityIndicator style={{ marginTop: 18 }} /> : null}
       {mostrarResumo && resumo ? <Resumo markdown={resumo} /> : null}
-      {mostrarResumo && resumo && precisaTexto ? <Text style={[e.subtitulo, { marginTop: 24 }]}>Texto da aula</Text> : null}
+      {mostrarResumo && resumo && (precisaTexto || precisaFormatado) ? <Text style={[e.subtitulo, { marginTop: 24 }]}>Texto da aula</Text> : null}
+
+      {precisaFormatado && erroFormatado ? <Mensagem>{erroFormatado}</Mensagem> : null}
+      {precisaFormatado && !formatadoTexto && !erroFormatado ? <ActivityIndicator style={{ marginTop: 18 }} /> : null}
+      {precisaFormatado && formatadoTexto ? <Resumo markdown={formatadoTexto} /> : null}
 
       {erroTexto && precisaTexto ? <Mensagem>{erroTexto}</Mensagem> : null}
       {precisaTexto && texto ? (

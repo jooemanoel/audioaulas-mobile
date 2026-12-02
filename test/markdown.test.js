@@ -49,3 +49,47 @@ test("item com '*' no início e itálico no começo do parágrafo", () => {
   assert.deepEqual(b.map((x) => x.tipo), ["item", "paragrafo"]);
   assert.deepEqual(b[1].partes[0], { texto: "Itálico", italico: true });
 });
+
+test("trechos reconhece link e escapes", () => {
+  assert.deepEqual(trechos("ver [edital](https://exemplo.gov.br/a.pdf) já"), [
+    { texto: "ver " },
+    { texto: "edital", link: "https://exemplo.gov.br/a.pdf" },
+    { texto: " já" },
+  ]);
+  assert.deepEqual(trechos("v\[meio\] e a \| b"), [{ texto: "v[meio] e a | b" }]);
+  assert.deepEqual(trechos("[não é link](sem-protocolo)"), [{ texto: "[não é link](sem-protocolo)" }]);
+});
+
+test("blocosMarkdown reconhece tabela, com barra dentro de código", () => {
+  const b = blocosMarkdown("Antes\n| Tipo | Uso |\n| --- | :---: |\n| `a|b` | **x** |\n|  | v\[i\] |\nDepois");
+  assert.deepEqual(b.map((x) => x.tipo), ["paragrafo", "tabela", "paragrafo"]);
+  assert.deepEqual(b[1].cabecalho, [[{ texto: "Tipo" }], [{ texto: "Uso" }]]);
+  assert.deepEqual(b[1].linhas[0], [[{ texto: "a|b", codigo: true }], [{ texto: "x", negrito: true }]]);
+  assert.deepEqual(b[1].linhas[1], [[], [{ texto: "v[i]" }]]);
+});
+
+test("linhas com barra sem separador não viram tabela", () => {
+  const b = blocosMarkdown("| só uma linha |");
+  assert.deepEqual(b.map((x) => x.tipo), ["paragrafo"]);
+});
+
+test("blocosMarkdown preserva bloco de código com recuo e sem interpretar marcas", () => {
+  const b = blocosMarkdown("Texto\n\n```java\nif (a) {\n    b(**x**);\n}\n```\n\n- item\n\n```\nsem linguagem\n```");
+  assert.deepEqual(b.map((x) => x.tipo), ["paragrafo", "codigo", "item", "codigo"]);
+  assert.equal(b[1].linguagem, "java");
+  assert.equal(b[1].texto, "if (a) {\n    b(**x**);\n}");
+  assert.equal(b[3].linguagem, "");
+  assert.equal(b[3].texto, "sem linguagem");
+});
+
+test("as aulas em texto formatado não deixam marcação sem interpretar", () => {
+  const base = new URL("../../aulas-conteudo/concursos/", import.meta.url);
+  for (const caminho of ["cgu-2026/aulas/3.1.1/aula.md", "cgu-2026/aulas/3.1.2/aula.md", "cgu-2026/aulas/3.1.3/aula.md", "ms-pss-2026-analista/aulas/1.1.1/aula.md"]) {
+    const arquivo = new URL(caminho, base);
+    if (!existsSync(arquivo)) continue;
+    const blocos = blocosMarkdown(readFileSync(arquivo, "utf8"));
+    const partes = blocos.flatMap((b) => (b.tipo === "tabela" ? [...b.cabecalho, ...b.linhas.flat()].flat() : b.partes ?? []));
+    const soltos = partes.filter((p) => !p.codigo && /\*\*|`|\]\(|^\||<\/?[a-z]+>/.test(p.texto)).map((p) => p.texto);
+    assert.deepEqual(soltos, [], caminho);
+  }
+});

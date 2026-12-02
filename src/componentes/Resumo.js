@@ -1,6 +1,6 @@
 // Mostra Markdown simples (ver nucleo/markdown.js): o resumo da aula e a aula em texto formatado.
 import { useMemo } from "react";
-import { Text, View } from "react-native";
+import { Linking, ScrollView, Text, View } from "react-native";
 import { FONTE_CODIGO, useEstilos } from "../estilos";
 import { blocosMarkdown } from "../nucleo/markdown.js";
 
@@ -9,10 +9,13 @@ function Trechos({ partes }) {
   return partes.map((p, i) => (
     <Text
       key={i}
+      onPress={p.link ? () => Linking.openURL(p.link) : undefined}
+      accessibilityRole={p.link ? "link" : undefined}
       style={[
         p.negrito && { fontWeight: "700" },
         p.italico && { fontStyle: "italic" },
         p.codigo && { fontFamily: FONTE_CODIGO, fontSize: 15, backgroundColor: cores.superficie2, color: cores.texto },
+        p.link && { color: cores.destaque, textDecorationLine: "underline" },
       ]}
     >
       {p.texto}
@@ -29,6 +32,51 @@ function agrupar(blocos) {
     else saida.push(b);
   }
   return saida;
+}
+
+/** Bloco de código: fonte fixa, sem quebrar linhas; rola na horizontal. */
+function Codigo({ texto }) {
+  const { cores } = useEstilos();
+  return (
+    <ScrollView horizontal style={{ backgroundColor: cores.superficie2, borderRadius: 6, marginVertical: 4 }} contentContainerStyle={{ padding: 12 }}>
+      <Text selectable style={{ fontFamily: FONTE_CODIGO, fontSize: 13, lineHeight: 19, color: cores.texto }}>
+        {texto}
+      </Text>
+    </ScrollView>
+  );
+}
+
+/**
+ * Tabela: na tela do celular, cada linha vira um cartão. A 1ª coluna é o título do cartão;
+ * as outras aparecem como "Cabeçalho: valor".
+ */
+function Tabela({ cabecalho, linhas, corpo }) {
+  const { cores } = useEstilos();
+  return (
+    <View style={{ gap: 8, marginVertical: 4 }}>
+      {linhas.map((linha, i) => (
+        <View key={i} style={{ borderWidth: 1, borderColor: cores.borda, borderRadius: 8, padding: 10, gap: 4 }}>
+          {linha[0]?.length ? (
+            <Text style={[corpo, { fontWeight: "700", color: cores.destaque }]}>
+              <Trechos partes={linha[0]} />
+            </Text>
+          ) : null}
+          {linha.slice(1).map((celula, k) =>
+            celula.length ? (
+              <Text key={k} style={corpo}>
+                {cabecalho[k + 1]?.length ? (
+                  <Text style={{ fontWeight: "700", color: cores.textoSuave }}>
+                    <Trechos partes={cabecalho[k + 1]} />:{" "}
+                  </Text>
+                ) : null}
+                <Trechos partes={celula} />
+              </Text>
+            ) : null,
+          )}
+        </View>
+      ))}
+    </View>
+  );
 }
 
 export default function Resumo({ markdown }) {
@@ -78,6 +126,8 @@ export default function Resumo({ markdown }) {
             </View>
           );
         }
+        if (b.tipo === "codigo") return <Codigo key={i} texto={b.texto} />;
+        if (b.tipo === "tabela") return <Tabela key={i} cabecalho={b.cabecalho} linhas={b.linhas} corpo={corpo} />;
         if (b.tipo === "separador") return <View key={i} style={{ height: 1, backgroundColor: cores.borda, marginVertical: 10 }} />;
         return (
           <Text key={i} style={corpo}>
