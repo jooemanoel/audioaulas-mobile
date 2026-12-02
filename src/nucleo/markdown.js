@@ -1,4 +1,4 @@
-// Markdown mínimo dos resumos das aulas (estudos/aulas/*_resumo.md). JS puro, testado em test/.
+// Markdown mínimo dos resumos das aulas (aulas-conteudo: concursos/<concurso>/aulas/<id>/resumo.md). JS puro, testado em test/.
 //
 // Aceita: títulos (#, ##, ###), listas (- ou *, com recuo para subitens), parágrafos,
 // **negrito** e `código`. O resto aparece como texto comum.

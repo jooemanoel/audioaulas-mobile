@@ -20,7 +20,7 @@ test("blocosMarkdown reconhece títulos, itens e parágrafos", () => {
 });
 
 test("o resumo piloto não sobra marcação sem interpretar", () => {
-  const arquivo = new URL("../../estudos/aulas/aula_3.2.2_apis_e_identidade_resumo.md", import.meta.url);
+  const arquivo = new URL("../../aulas-conteudo/concursos/cgu-2026/aulas/3.2.2/resumo.md", import.meta.url);
   if (!existsSync(arquivo)) return;
   const blocos = blocosMarkdown(readFileSync(arquivo, "utf8"));
   const soltos = blocos.flatMap((b) => b.partes).filter((p) => /\*\*|`/.test(p.texto));
