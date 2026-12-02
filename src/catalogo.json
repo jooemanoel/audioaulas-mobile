@@ -1,5 +1,5 @@
 {
-  "versao": "2026-12-02T05:19:48.617Z",
+  "versao": "2026-12-02T12:04:52.576Z",
   "grupos": {
     "1": "Conhecimentos básicos",
     "2": "Conhecimentos complementares",
@@ -28,7 +28,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.1_estado_e_legitimidade_roteiro_audio.txt",
       "mp3": "aula_1.1.1_estado_e_legitimidade_roteiro_audio.mp3",
-      "mp3Bytes": 15382944
+      "mp3Bytes": 15382944,
+      "resumo": "aula_1.1.1_estado_e_legitimidade_resumo.md",
+      "resumoBytes": 4641
     },
     {
       "id": "aula_1.1.2_democracia_e_representacao_roteiro_audio",
@@ -39,7 +41,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.2_democracia_e_representacao_roteiro_audio.txt",
       "mp3": "aula_1.1.2_democracia_e_representacao_roteiro_audio.mp3",
-      "mp3Bytes": 13383216
+      "mp3Bytes": 13383216,
+      "resumo": "aula_1.1.2_democracia_e_representacao_resumo.md",
+      "resumoBytes": 5430
     },
     {
       "id": "aula_1.1.3_federalismo_e_capacidades_estatais_roteiro_audio",
@@ -50,7 +54,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.3_federalismo_e_capacidades_estatais_roteiro_audio.txt",
       "mp3": "aula_1.1.3_federalismo_e_capacidades_estatais_roteiro_audio.mp3",
-      "mp3Bytes": 14938992
+      "mp3Bytes": 14938992,
+      "resumo": "aula_1.1.3_federalismo_e_capacidades_estatais_resumo.md",
+      "resumoBytes": 4680
     },
     {
       "id": "aula_1.1.4_ordem_constitucional_e_direitos_roteiro_audio",
@@ -61,7 +67,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.4_ordem_constitucional_e_direitos_roteiro_audio.txt",
       "mp3": "aula_1.1.4_ordem_constitucional_e_direitos_roteiro_audio.mp3",
-      "mp3Bytes": 16359552
+      "mp3Bytes": 16359552,
+      "resumo": "aula_1.1.4_ordem_constitucional_e_direitos_resumo.md",
+      "resumoBytes": 5856
     },
     {
       "id": "aula_1.1.5_valor_publico_e_controle_roteiro_audio",
@@ -72,7 +80,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.5_valor_publico_e_controle_roteiro_audio.txt",
       "mp3": "aula_1.1.5_valor_publico_e_controle_roteiro_audio.mp3",
-      "mp3Bytes": 14516928
+      "mp3Bytes": 14516928,
+      "resumo": "aula_1.1.5_valor_publico_e_controle_resumo.md",
+      "resumoBytes": 4651
     },
     {
       "id": "aula_1.1.6_corrupcao_como_fenomeno_politico_e_social_roteiro_audio",
@@ -83,7 +93,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.6_corrupcao_como_fenomeno_politico_e_social_roteiro_audio.txt",
       "mp3": "aula_1.1.6_corrupcao_como_fenomeno_politico_e_social_roteiro_audio.mp3",
-      "mp3Bytes": 14556960
+      "mp3Bytes": 14556960,
+      "resumo": "aula_1.1.6_corrupcao_como_fenomeno_politico_e_social_resumo.md",
+      "resumoBytes": 5185
     },
     {
       "id": "aula_1.1.7_mecanismos_de_reproducao_e_captura_roteiro_audio",
@@ -94,7 +106,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.7_mecanismos_de_reproducao_e_captura_roteiro_audio.txt",
       "mp3": "aula_1.1.7_mecanismos_de_reproducao_e_captura_roteiro_audio.mp3",
-      "mp3Bytes": 13629456
+      "mp3Bytes": 13629456,
+      "resumo": "aula_1.1.7_mecanismos_de_reproducao_e_captura_resumo.md",
+      "resumoBytes": 4930
     },
     {
       "id": "aula_1.1.8_consequencias_e_respostas_a_corrupcao_roteiro_audio",
@@ -105,7 +119,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.8_consequencias_e_respostas_a_corrupcao_roteiro_audio.txt",
       "mp3": "aula_1.1.8_consequencias_e_respostas_a_corrupcao_roteiro_audio.mp3",
-      "mp3Bytes": 12486528
+      "mp3Bytes": 12486528,
+      "resumo": "aula_1.1.8_consequencias_e_respostas_a_corrupcao_resumo.md",
+      "resumoBytes": 4694
     },
     {
       "id": "aula_1.1.9_estado_e_modelos_de_desenvolvimento_economico_roteiro_audio",
@@ -116,7 +132,9 @@
       "secao": "1.1",
       "txt": "aula_1.1.9_estado_e_modelos_de_desenvolvimento_economico_roteiro_audio.txt",
       "mp3": "aula_1.1.9_estado_e_modelos_de_desenvolvimento_economico_roteiro_audio.mp3",
-      "mp3Bytes": 16036848
+      "mp3Bytes": 16036848,
+      "resumo": "aula_1.1.9_estado_e_modelos_de_desenvolvimento_economico_resumo.md",
+      "resumoBytes": 5663
     },
     {
       "id": "aula_1.2.1_fundamentos_sociologicos_roteiro_audio",
@@ -127,7 +145,9 @@
       "secao": "1.2",
       "txt": "aula_1.2.1_fundamentos_sociologicos_roteiro_audio.txt",
       "mp3": "aula_1.2.1_fundamentos_sociologicos_roteiro_audio.mp3",
-      "mp3Bytes": 14606640
+      "mp3Bytes": 14606640,
+      "resumo": "aula_1.2.1_fundamentos_sociologicos_resumo.md",
+      "resumoBytes": 5280
     },
     {
       "id": "aula_1.2.2_formacao_social_e_cidadania_no_brasil_roteiro_audio",
@@ -138,7 +158,9 @@
       "secao": "1.2",
       "txt": "aula_1.2.2_formacao_social_e_cidadania_no_brasil_roteiro_audio.txt",
       "mp3": "aula_1.2.2_formacao_social_e_cidadania_no_brasil_roteiro_audio.mp3",
-      "mp3Bytes": 13948560
+      "mp3Bytes": 13948560,
+      "resumo": "aula_1.2.2_formacao_social_e_cidadania_no_brasil_resumo.md",
+      "resumoBytes": 5531
     },
     {
       "id": "aula_1.2.3_populacao_territorio_e_trabalho_roteiro_audio",
@@ -149,7 +171,9 @@
       "secao": "1.2",
       "txt": "aula_1.2.3_populacao_territorio_e_trabalho_roteiro_audio.txt",
       "mp3": "aula_1.2.3_populacao_territorio_e_trabalho_roteiro_audio.mp3",
-      "mp3Bytes": 14696352
+      "mp3Bytes": 14696352,
+      "resumo": "aula_1.2.3_populacao_territorio_e_trabalho_resumo.md",
+      "resumoBytes": 5848
     },
     {
       "id": "aula_1.2.4_diversidade_e_acesso_a_direitos_roteiro_audio",
@@ -160,7 +184,9 @@
       "secao": "1.2",
       "txt": "aula_1.2.4_diversidade_e_acesso_a_direitos_roteiro_audio.txt",
       "mp3": "aula_1.2.4_diversidade_e_acesso_a_direitos_roteiro_audio.mp3",
-      "mp3Bytes": 14821632
+      "mp3Bytes": 14821632,
+      "resumo": "aula_1.2.4_diversidade_e_acesso_a_direitos_resumo.md",
+      "resumoBytes": 6169
     },
     {
       "id": "aula_1.2.5_desenvolvimento_e_realidade_brasileira_roteiro_audio",
@@ -171,7 +197,9 @@
       "secao": "1.2",
       "txt": "aula_1.2.5_desenvolvimento_e_realidade_brasileira_roteiro_audio.txt",
       "mp3": "aula_1.2.5_desenvolvimento_e_realidade_brasileira_roteiro_audio.mp3",
-      "mp3Bytes": 12958560
+      "mp3Bytes": 12958560,
+      "resumo": "aula_1.2.5_desenvolvimento_e_realidade_brasileira_resumo.md",
+      "resumoBytes": 6162
     },
     {
       "id": "aula_1.3.1_fundamentos_da_etica_publica_roteiro_audio",
@@ -182,7 +210,9 @@
       "secao": "1.3",
       "txt": "aula_1.3.1_fundamentos_da_etica_publica_roteiro_audio.txt",
       "mp3": "aula_1.3.1_fundamentos_da_etica_publica_roteiro_audio.mp3",
-      "mp3Bytes": 10646640
+      "mp3Bytes": 10646640,
+      "resumo": "aula_1.3.1_fundamentos_da_etica_publica_resumo.md",
+      "resumoBytes": 5327
     },
     {
       "id": "aula_1.3.2_deveres_profissionais_roteiro_audio",
@@ -193,7 +223,9 @@
       "secao": "1.3",
       "txt": "aula_1.3.2_deveres_profissionais_roteiro_audio.txt",
       "mp3": "aula_1.3.2_deveres_profissionais_roteiro_audio.mp3",
-      "mp3Bytes": 11414880
+      "mp3Bytes": 11414880,
+      "resumo": "aula_1.3.2_deveres_profissionais_resumo.md",
+      "resumoBytes": 5992
     },
     {
       "id": "aula_1.3.3_conflitos_de_interesses_e_imparcialidade_roteiro_audio",
@@ -204,7 +236,9 @@
       "secao": "1.3",
       "txt": "aula_1.3.3_conflitos_de_interesses_e_imparcialidade_roteiro_audio.txt",
       "mp3": "aula_1.3.3_conflitos_de_interesses_e_imparcialidade_roteiro_audio.mp3",
-      "mp3Bytes": 10596960
+      "mp3Bytes": 10596960,
+      "resumo": "aula_1.3.3_conflitos_de_interesses_e_imparcialidade_resumo.md",
+      "resumoBytes": 5535
     },
     {
       "id": "aula_1.3.4_relacoes_de_trabalho_e_atendimento_roteiro_audio",
@@ -215,7 +249,9 @@
       "secao": "1.3",
       "txt": "aula_1.3.4_relacoes_de_trabalho_e_atendimento_roteiro_audio.txt",
       "mp3": "aula_1.3.4_relacoes_de_trabalho_e_atendimento_roteiro_audio.mp3",
-      "mp3Bytes": 19976400
+      "mp3Bytes": 19976400,
+      "resumo": "aula_1.3.4_relacoes_de_trabalho_e_atendimento_resumo.md",
+      "resumoBytes": 8422
     },
     {
       "id": "aula_1.3.5_integridade_como_responsabilidade_institucional_roteiro_audio",
@@ -226,7 +262,9 @@
       "secao": "1.3",
       "txt": "aula_1.3.5_integridade_como_responsabilidade_institucional_roteiro_audio.txt",
       "mp3": "aula_1.3.5_integridade_como_responsabilidade_institucional_roteiro_audio.mp3",
-      "mp3Bytes": 16713792
+      "mp3Bytes": 16713792,
+      "resumo": "aula_1.3.5_integridade_como_responsabilidade_institucional_resumo.md",
+      "resumoBytes": 7736
     },
     {
       "id": "aula_1.4.1_organizacao_administrativa_parte1_roteiro_audio",
@@ -237,7 +275,9 @@
       "secao": "1.4",
       "txt": "aula_1.4.1_organizacao_administrativa_parte1_roteiro_audio.txt",
       "mp3": "aula_1.4.1_organizacao_administrativa_parte1_roteiro_audio.mp3",
-      "mp3Bytes": 12749760
+      "mp3Bytes": 12749760,
+      "resumo": "aula_1.4.1_organizacao_administrativa_parte1_resumo.md",
+      "resumoBytes": 7441
     },
     {
       "id": "aula_1.4.1_organizacao_administrativa_parte2_roteiro_audio",
@@ -248,7 +288,9 @@
       "secao": "1.4",
       "txt": "aula_1.4.1_organizacao_administrativa_parte2_roteiro_audio.txt",
       "mp3": "aula_1.4.1_organizacao_administrativa_parte2_roteiro_audio.mp3",
-      "mp3Bytes": 16005456
+      "mp3Bytes": 16005456,
+      "resumo": "aula_1.4.1_organizacao_administrativa_parte2_resumo.md",
+      "resumoBytes": 7716
     },
     {
       "id": "aula_1.4.2_modelos_de_administracao_roteiro_audio",
@@ -259,7 +301,9 @@
       "secao": "1.4",
       "txt": "aula_1.4.2_modelos_de_administracao_roteiro_audio.txt",
       "mp3": "aula_1.4.2_modelos_de_administracao_roteiro_audio.mp3",
-      "mp3Bytes": 14975136
+      "mp3Bytes": 14975136,
+      "resumo": "aula_1.4.2_modelos_de_administracao_resumo.md",
+      "resumoBytes": 8519
     },
     {
       "id": "aula_1.4.3_politicas_publicas_roteiro_audio",
@@ -270,7 +314,9 @@
       "secao": "1.4",
       "txt": "aula_1.4.3_politicas_publicas_roteiro_audio.txt",
       "mp3": "aula_1.4.3_politicas_publicas_roteiro_audio.mp3",
-      "mp3Bytes": 13503888
+      "mp3Bytes": 13503888,
+      "resumo": "aula_1.4.3_politicas_publicas_resumo.md",
+      "resumoBytes": 7733
     },
     {
       "id": "aula_1.4.4_planejamento_e_recursos_roteiro_audio",
@@ -281,7 +327,9 @@
       "secao": "1.4",
       "txt": "aula_1.4.4_planejamento_e_recursos_roteiro_audio.txt",
       "mp3": "aula_1.4.4_planejamento_e_recursos_roteiro_audio.mp3",
-      "mp3Bytes": 19808928
+      "mp3Bytes": 19808928,
+      "resumo": "aula_1.4.4_planejamento_e_recursos_resumo.md",
+      "resumoBytes": 11985
     },
     {
       "id": "aula_1.4.5_servicos_e_transformacao_digital_roteiro_audio",
@@ -292,7 +340,9 @@
       "secao": "1.4",
       "txt": "aula_1.4.5_servicos_e_transformacao_digital_roteiro_audio.txt",
       "mp3": "aula_1.4.5_servicos_e_transformacao_digital_roteiro_audio.mp3",
-      "mp3Bytes": 16584768
+      "mp3Bytes": 16584768,
+      "resumo": "aula_1.4.5_servicos_e_transformacao_digital_resumo.md",
+      "resumoBytes": 9678
     },
     {
       "id": "aula_2.1.1_governanca_e_responsabilidades_roteiro_audio",
@@ -303,7 +353,9 @@
       "secao": "2.1",
       "txt": "aula_2.1.1_governanca_e_responsabilidades_roteiro_audio.txt",
       "mp3": "aula_2.1.1_governanca_e_responsabilidades_roteiro_audio.mp3",
-      "mp3Bytes": 13261392
+      "mp3Bytes": 13261392,
+      "resumo": "aula_2.1.1_governanca_e_responsabilidades_resumo.md",
+      "resumoBytes": 7396
     },
     {
       "id": "aula_2.1.2_riscos_e_controles_essenciais_roteiro_audio",
@@ -314,7 +366,9 @@
       "secao": "2.1",
       "txt": "aula_2.1.2_riscos_e_controles_essenciais_roteiro_audio.txt",
       "mp3": "aula_2.1.2_riscos_e_controles_essenciais_roteiro_audio.mp3",
-      "mp3Bytes": 14632272
+      "mp3Bytes": 14632272,
+      "resumo": "aula_2.1.2_riscos_e_controles_essenciais_resumo.md",
+      "resumoBytes": 7916
     },
     {
       "id": "aula_2.1.3_integridade_publica_roteiro_audio",
@@ -325,7 +379,9 @@
       "secao": "2.1",
       "txt": "aula_2.1.3_integridade_publica_roteiro_audio.txt",
       "mp3": "aula_2.1.3_integridade_publica_roteiro_audio.mp3",
-      "mp3Bytes": 16663392
+      "mp3Bytes": 16663392,
+      "resumo": "aula_2.1.3_integridade_publica_resumo.md",
+      "resumoBytes": 9039
     },
     {
       "id": "aula_2.1.4_integridade_privada_roteiro_audio",
@@ -336,7 +392,9 @@
       "secao": "2.1",
       "txt": "aula_2.1.4_integridade_privada_roteiro_audio.txt",
       "mp3": "aula_2.1.4_integridade_privada_roteiro_audio.mp3",
-      "mp3Bytes": 15405552
+      "mp3Bytes": 15405552,
+      "resumo": "aula_2.1.4_integridade_privada_resumo.md",
+      "resumoBytes": 8912
     },
     {
       "id": "aula_2.1.5_prevencao_e_melhoria_institucional_roteiro_audio",
@@ -347,7 +405,9 @@
       "secao": "2.1",
       "txt": "aula_2.1.5_prevencao_e_melhoria_institucional_roteiro_audio.txt",
       "mp3": "aula_2.1.5_prevencao_e_melhoria_institucional_roteiro_audio.mp3",
-      "mp3Bytes": 13036752
+      "mp3Bytes": 13036752,
+      "resumo": "aula_2.1.5_prevencao_e_melhoria_institucional_resumo.md",
+      "resumoBytes": 7325
     },
     {
       "id": "aula_2.2.1_acesso_a_informacao_roteiro_audio",
@@ -358,7 +418,9 @@
       "secao": "2.2",
       "txt": "aula_2.2.1_acesso_a_informacao_roteiro_audio.txt",
       "mp3": "aula_2.2.1_acesso_a_informacao_roteiro_audio.mp3",
-      "mp3Bytes": 12847536
+      "mp3Bytes": 12847536,
+      "resumo": "aula_2.2.1_acesso_a_informacao_resumo.md",
+      "resumoBytes": 7208
     },
     {
       "id": "aula_2.2.2_transparencia_e_protecao_de_dados_roteiro_audio",
@@ -369,7 +431,9 @@
       "secao": "2.2",
       "txt": "aula_2.2.2_transparencia_e_protecao_de_dados_roteiro_audio.txt",
       "mp3": "aula_2.2.2_transparencia_e_protecao_de_dados_roteiro_audio.mp3",
-      "mp3Bytes": 9941616
+      "mp3Bytes": 9941616,
+      "resumo": "aula_2.2.2_transparencia_e_protecao_de_dados_resumo.md",
+      "resumoBytes": 5144
     },
     {
       "id": "aula_2.2.3_ouvidoria_e_protecao_das_pessoas_roteiro_audio",
@@ -380,7 +444,9 @@
       "secao": "2.2",
       "txt": "aula_2.2.3_ouvidoria_e_protecao_das_pessoas_roteiro_audio.txt",
       "mp3": "aula_2.2.3_ouvidoria_e_protecao_das_pessoas_roteiro_audio.mp3",
-      "mp3Bytes": 12302496
+      "mp3Bytes": 12302496,
+      "resumo": "aula_2.2.3_ouvidoria_e_protecao_das_pessoas_resumo.md",
+      "resumoBytes": 6765
     },
     {
       "id": "aula_2.2.4_participacao_e_melhoria_de_servicos_roteiro_audio",
@@ -391,7 +457,9 @@
       "secao": "2.2",
       "txt": "aula_2.2.4_participacao_e_melhoria_de_servicos_roteiro_audio.txt",
       "mp3": "aula_2.2.4_participacao_e_melhoria_de_servicos_roteiro_audio.mp3",
-      "mp3Bytes": 14593392
+      "mp3Bytes": 14593392,
+      "resumo": "aula_2.2.4_participacao_e_melhoria_de_servicos_resumo.md",
+      "resumoBytes": 8357
     },
     {
       "id": "aula_2.2.5_integridade_da_informacao_e_comunicacao_roteiro_audio",
@@ -402,7 +470,9 @@
       "secao": "2.2",
       "txt": "aula_2.2.5_integridade_da_informacao_e_comunicacao_roteiro_audio.txt",
       "mp3": "aula_2.2.5_integridade_da_informacao_e_comunicacao_roteiro_audio.mp3",
-      "mp3Bytes": 12659472
+      "mp3Bytes": 12659472,
+      "resumo": "aula_2.2.5_integridade_da_informacao_e_comunicacao_resumo.md",
+      "resumoBytes": 7026
     },
     {
       "id": "aula_2.3.1_decisao_administrativa_roteiro_audio",
@@ -413,7 +483,9 @@
       "secao": "2.3",
       "txt": "aula_2.3.1_decisao_administrativa_roteiro_audio.txt",
       "mp3": "aula_2.3.1_decisao_administrativa_roteiro_audio.mp3",
-      "mp3Bytes": 16958736
+      "mp3Bytes": 16958736,
+      "resumo": "aula_2.3.1_decisao_administrativa_resumo.md",
+      "resumoBytes": 9701
     },
     {
       "id": "aula_2.3.2_processo_e_garantias_roteiro_audio",
@@ -424,7 +496,9 @@
       "secao": "2.3",
       "txt": "aula_2.3.2_processo_e_garantias_roteiro_audio.txt",
       "mp3": "aula_2.3.2_processo_e_garantias_roteiro_audio.mp3",
-      "mp3Bytes": 14971824
+      "mp3Bytes": 14971824,
+      "resumo": "aula_2.3.2_processo_e_garantias_resumo.md",
+      "resumoBytes": 8757
     },
     {
       "id": "aula_2.3.3_funcoes_de_controle_e_melhoria_da_gestao_roteiro_audio",
@@ -435,7 +509,9 @@
       "secao": "2.3",
       "txt": "aula_2.3.3_funcoes_de_controle_e_melhoria_da_gestao_roteiro_audio.txt",
       "mp3": "aula_2.3.3_funcoes_de_controle_e_melhoria_da_gestao_roteiro_audio.mp3",
-      "mp3Bytes": 14826816
+      "mp3Bytes": 14826816,
+      "resumo": "aula_2.3.3_funcoes_de_controle_e_melhoria_da_gestao_resumo.md",
+      "resumoBytes": 8362
     },
     {
       "id": "aula_2.3.4_responsabilizacao_em_nivel_introdutorio_roteiro_audio",
@@ -446,7 +522,9 @@
       "secao": "2.3",
       "txt": "aula_2.3.4_responsabilizacao_em_nivel_introdutorio_roteiro_audio.txt",
       "mp3": "aula_2.3.4_responsabilizacao_em_nivel_introdutorio_roteiro_audio.mp3",
-      "mp3Bytes": 16094592
+      "mp3Bytes": 16094592,
+      "resumo": "aula_2.3.4_responsabilizacao_em_nivel_introdutorio_resumo.md",
+      "resumoBytes": 9119
     },
     {
       "id": "aula_2.3.5_protecao_e_encaminhamento_roteiro_audio",
@@ -457,7 +535,9 @@
       "secao": "2.3",
       "txt": "aula_2.3.5_protecao_e_encaminhamento_roteiro_audio.txt",
       "mp3": "aula_2.3.5_protecao_e_encaminhamento_roteiro_audio.mp3",
-      "mp3Bytes": 9875520
+      "mp3Bytes": 9875520,
+      "resumo": "aula_2.3.5_protecao_e_encaminhamento_resumo.md",
+      "resumoBytes": 5521
     },
     {
       "id": "aula_2.4.1_perguntas_e_fontes_roteiro_audio",
@@ -468,7 +548,9 @@
       "secao": "2.4",
       "txt": "aula_2.4.1_perguntas_e_fontes_roteiro_audio.txt",
       "mp3": "aula_2.4.1_perguntas_e_fontes_roteiro_audio.mp3",
-      "mp3Bytes": 12373344
+      "mp3Bytes": 12373344,
+      "resumo": "aula_2.4.1_perguntas_e_fontes_resumo.md",
+      "resumoBytes": 6993
     },
     {
       "id": "aula_2.4.2_leitura_de_dados_e_indicadores_roteiro_audio",
@@ -479,7 +561,9 @@
       "secao": "2.4",
       "txt": "aula_2.4.2_leitura_de_dados_e_indicadores_roteiro_audio.txt",
       "mp3": "aula_2.4.2_leitura_de_dados_e_indicadores_roteiro_audio.mp3",
-      "mp3Bytes": 13867056
+      "mp3Bytes": 13867056,
+      "resumo": "aula_2.4.2_leitura_de_dados_e_indicadores_resumo.md",
+      "resumoBytes": 7826
     },
     {
       "id": "aula_2.4.3_inferencias_e_erros_de_raciocinio_roteiro_audio",
@@ -490,7 +574,9 @@
       "secao": "2.4",
       "txt": "aula_2.4.3_inferencias_e_erros_de_raciocinio_roteiro_audio.txt",
       "mp3": "aula_2.4.3_inferencias_e_erros_de_raciocinio_roteiro_audio.mp3",
-      "mp3Bytes": 13541184
+      "mp3Bytes": 13541184,
+      "resumo": "aula_2.4.3_inferencias_e_erros_de_raciocinio_resumo.md",
+      "resumoBytes": 7285
     },
     {
       "id": "aula_2.4.4_integridade_da_evidencia_e_protecao_roteiro_audio",
@@ -501,7 +587,9 @@
       "secao": "2.4",
       "txt": "aula_2.4.4_integridade_da_evidencia_e_protecao_roteiro_audio.txt",
       "mp3": "aula_2.4.4_integridade_da_evidencia_e_protecao_roteiro_audio.mp3",
-      "mp3Bytes": 13164768
+      "mp3Bytes": 13164768,
+      "resumo": "aula_2.4.4_integridade_da_evidencia_e_protecao_resumo.md",
+      "resumoBytes": 7692
     },
     {
       "id": "aula_2.5.1_proposito_servicos_e_papeis_roteiro_audio",
@@ -512,7 +600,9 @@
       "secao": "2.5",
       "txt": "aula_2.5.1_proposito_servicos_e_papeis_roteiro_audio.txt",
       "mp3": "aula_2.5.1_proposito_servicos_e_papeis_roteiro_audio.mp3",
-      "mp3Bytes": 12608496
+      "mp3Bytes": 12608496,
+      "resumo": "aula_2.5.1_proposito_servicos_e_papeis_resumo.md",
+      "resumoBytes": 5178
     },
     {
       "id": "aula_2.5.2_ciclo_do_trabalho_roteiro_audio",
@@ -523,7 +613,9 @@
       "secao": "2.5",
       "txt": "aula_2.5.2_ciclo_do_trabalho_roteiro_audio.txt",
       "mp3": "aula_2.5.2_ciclo_do_trabalho_roteiro_audio.mp3",
-      "mp3Bytes": 14195808
+      "mp3Bytes": 14195808,
+      "resumo": "aula_2.5.2_ciclo_do_trabalho_resumo.md",
+      "resumoBytes": 6624
     },
     {
       "id": "aula_2.5.3_evidencia_e_conclusao_roteiro_audio",
@@ -534,7 +626,9 @@
       "secao": "2.5",
       "txt": "aula_2.5.3_evidencia_e_conclusao_roteiro_audio.txt",
       "mp3": "aula_2.5.3_evidencia_e_conclusao_roteiro_audio.mp3",
-      "mp3Bytes": 14299632
+      "mp3Bytes": 14299632,
+      "resumo": "aula_2.5.3_evidencia_e_conclusao_resumo.md",
+      "resumoBytes": 6066
     },
     {
       "id": "aula_2.5.4_comunicacao_e_acompanhamento_roteiro_audio",
@@ -545,7 +639,9 @@
       "secao": "2.5",
       "txt": "aula_2.5.4_comunicacao_e_acompanhamento_roteiro_audio.txt",
       "mp3": "aula_2.5.4_comunicacao_e_acompanhamento_roteiro_audio.mp3",
-      "mp3Bytes": 13175280
+      "mp3Bytes": 13175280,
+      "resumo": "aula_2.5.4_comunicacao_e_acompanhamento_resumo.md",
+      "resumoBytes": 6136
     },
     {
       "id": "aula_2.5.5_integracao_entre_funcoes_da_cgu_roteiro_audio",
@@ -556,7 +652,9 @@
       "secao": "2.5",
       "txt": "aula_2.5.5_integracao_entre_funcoes_da_cgu_roteiro_audio.txt",
       "mp3": "aula_2.5.5_integracao_entre_funcoes_da_cgu_roteiro_audio.mp3",
-      "mp3Bytes": 11871216
+      "mp3Bytes": 11871216,
+      "resumo": "aula_2.5.5_integracao_entre_funcoes_da_cgu_resumo.md",
+      "resumoBytes": 6312
     },
     {
       "id": "aula_3.1.1_problemas_e_requisitos",
@@ -567,7 +665,9 @@
       "secao": "3.1",
       "txt": "aula_3.1.1_problemas_e_requisitos.txt",
       "mp3": "aula_3.1.1_problemas_e_requisitos.mp3",
-      "mp3Bytes": 12965040
+      "mp3Bytes": 12965040,
+      "resumo": "aula_3.1.1_problemas_e_requisitos_resumo.md",
+      "resumoBytes": 6209
     },
     {
       "id": "aula_3.1.2_programacao_e_correcao",
@@ -578,7 +678,9 @@
       "secao": "3.1",
       "txt": "aula_3.1.2_programacao_e_correcao.txt",
       "mp3": "aula_3.1.2_programacao_e_correcao.mp3",
-      "mp3Bytes": 17777520
+      "mp3Bytes": 17777520,
+      "resumo": "aula_3.1.2_programacao_e_correcao_resumo.md",
+      "resumoBytes": 8995
     },
     {
       "id": "aula_3.1.3_concorrencia_e_processamento",
@@ -589,7 +691,9 @@
       "secao": "3.1",
       "txt": "aula_3.1.3_concorrencia_e_processamento.txt",
       "mp3": "aula_3.1.3_concorrencia_e_processamento.mp3",
-      "mp3Bytes": 13030992
+      "mp3Bytes": 13030992,
+      "resumo": "aula_3.1.3_concorrencia_e_processamento_resumo.md",
+      "resumoBytes": 6609
     },
     {
       "id": "aula_3.1.4_interfaces_e_experiencia_do_usuario_roteiro_audio",
@@ -600,7 +704,9 @@
       "secao": "3.1",
       "txt": "aula_3.1.4_interfaces_e_experiencia_do_usuario_roteiro_audio.txt",
       "mp3": "aula_3.1.4_interfaces_e_experiencia_do_usuario_roteiro_audio.mp3",
-      "mp3Bytes": 16619472
+      "mp3Bytes": 16619472,
+      "resumo": "aula_3.1.4_interfaces_e_experiencia_do_usuario_resumo.md",
+      "resumoBytes": 7125
     },
     {
       "id": "aula_3.1.5_manutencao_e_evolucao_roteiro_audio",
@@ -611,7 +717,9 @@
       "secao": "3.1",
       "txt": "aula_3.1.5_manutencao_e_evolucao_roteiro_audio.txt",
       "mp3": "aula_3.1.5_manutencao_e_evolucao_roteiro_audio.mp3",
-      "mp3Bytes": 11876688
+      "mp3Bytes": 11876688,
+      "resumo": "aula_3.1.5_manutencao_e_evolucao_resumo.md",
+      "resumoBytes": 6407
     },
     {
       "id": "aula_3.2.1_arquiteturas_de_aplicacoes_roteiro_audio",
@@ -622,7 +730,9 @@
       "secao": "3.2",
       "txt": "aula_3.2.1_arquiteturas_de_aplicacoes_roteiro_audio.txt",
       "mp3": "aula_3.2.1_arquiteturas_de_aplicacoes_roteiro_audio.mp3",
-      "mp3Bytes": 17271504
+      "mp3Bytes": 17272656,
+      "resumo": "aula_3.2.1_arquiteturas_de_aplicacoes_resumo.md",
+      "resumoBytes": 8058
     },
     {
       "id": "aula_3.2.2_apis_e_identidade_roteiro_audio",
@@ -633,7 +743,9 @@
       "secao": "3.2",
       "txt": "aula_3.2.2_apis_e_identidade_roteiro_audio.txt",
       "mp3": "aula_3.2.2_apis_e_identidade_roteiro_audio.mp3",
-      "mp3Bytes": 16768512
+      "mp3Bytes": 16769088,
+      "resumo": "aula_3.2.2_apis_e_identidade_resumo.md",
+      "resumoBytes": 6319
     },
     {
       "id": "aula_3.2.3_comunicacao_e_consistencia_roteiro_audio",
@@ -644,7 +756,9 @@
       "secao": "3.2",
       "txt": "aula_3.2.3_comunicacao_e_consistencia_roteiro_audio.txt",
       "mp3": "aula_3.2.3_comunicacao_e_consistencia_roteiro_audio.mp3",
-      "mp3Bytes": 12078720
+      "mp3Bytes": 12079008,
+      "resumo": "aula_3.2.3_comunicacao_e_consistencia_resumo.md",
+      "resumoBytes": 6628
     },
     {
       "id": "aula_3.2.4_integracao_com_dados_e_ia_roteiro_audio",
@@ -655,7 +769,9 @@
       "secao": "3.2",
       "txt": "aula_3.2.4_integracao_com_dados_e_ia_roteiro_audio.txt",
       "mp3": "aula_3.2.4_integracao_com_dados_e_ia_roteiro_audio.mp3",
-      "mp3Bytes": 17090064
+      "mp3Bytes": 17090064,
+      "resumo": "aula_3.2.4_integracao_com_dados_e_ia_resumo.md",
+      "resumoBytes": 8320
     },
     {
       "id": "aula_3.2.5_confiabilidade_das_aplicacoes_roteiro_audio",
@@ -666,7 +782,9 @@
       "secao": "3.2",
       "txt": "aula_3.2.5_confiabilidade_das_aplicacoes_roteiro_audio.txt",
       "mp3": "aula_3.2.5_confiabilidade_das_aplicacoes_roteiro_audio.mp3",
-      "mp3Bytes": 19769040
+      "mp3Bytes": 19769040,
+      "resumo": "aula_3.2.5_confiabilidade_das_aplicacoes_resumo.md",
+      "resumoBytes": 8981
     },
     {
       "id": "aula_3.3.1_modelagem_e_persistencia_parte1_roteiro_audio",
@@ -677,7 +795,9 @@
       "secao": "3.3",
       "txt": "aula_3.3.1_modelagem_e_persistencia_parte1_roteiro_audio.txt",
       "mp3": "aula_3.3.1_modelagem_e_persistencia_parte1_roteiro_audio.mp3",
-      "mp3Bytes": 11279232
+      "mp3Bytes": 11279520,
+      "resumo": "aula_3.3.1_modelagem_e_persistencia_parte1_resumo.md",
+      "resumoBytes": 6179
     },
     {
       "id": "aula_3.3.1_modelagem_e_persistencia_parte2_roteiro_audio",
@@ -688,7 +808,9 @@
       "secao": "3.3",
       "txt": "aula_3.3.1_modelagem_e_persistencia_parte2_roteiro_audio.txt",
       "mp3": "aula_3.3.1_modelagem_e_persistencia_parte2_roteiro_audio.mp3",
-      "mp3Bytes": 13329648
+      "mp3Bytes": 13329648,
+      "resumo": "aula_3.3.1_modelagem_e_persistencia_parte2_resumo.md",
+      "resumoBytes": 6709
     },
     {
       "id": "aula_3.3.2_sql_e_desempenho_roteiro_audio",
@@ -699,7 +821,9 @@
       "secao": "3.3",
       "txt": "aula_3.3.2_sql_e_desempenho_roteiro_audio.txt",
       "mp3": "aula_3.3.2_sql_e_desempenho_roteiro_audio.mp3",
-      "mp3Bytes": 13056768
+      "mp3Bytes": 13056768,
+      "resumo": "aula_3.3.2_sql_e_desempenho_resumo.md",
+      "resumoBytes": 6899
     },
     {
       "id": "aula_3.3.3_fluxos_e_interoperabilidade_parte1_roteiro_audio",
@@ -710,7 +834,9 @@
       "secao": "3.3",
       "txt": "aula_3.3.3_fluxos_e_interoperabilidade_parte1_roteiro_audio.txt",
       "mp3": "aula_3.3.3_fluxos_e_interoperabilidade_parte1_roteiro_audio.mp3",
-      "mp3Bytes": 11506464
+      "mp3Bytes": 11506464,
+      "resumo": "aula_3.3.3_fluxos_e_interoperabilidade_parte1_resumo.md",
+      "resumoBytes": 6185
     },
     {
       "id": "aula_3.3.3_fluxos_e_interoperabilidade_parte2_roteiro_audio",
@@ -721,7 +847,9 @@
       "secao": "3.3",
       "txt": "aula_3.3.3_fluxos_e_interoperabilidade_parte2_roteiro_audio.txt",
       "mp3": "aula_3.3.3_fluxos_e_interoperabilidade_parte2_roteiro_audio.mp3",
-      "mp3Bytes": 10290672
+      "mp3Bytes": 10290672,
+      "resumo": "aula_3.3.3_fluxos_e_interoperabilidade_parte2_resumo.md",
+      "resumoBytes": 5500
     },
     {
       "id": "aula_3.3.4_privacidade_e_seguranca_de_dados_roteiro_audio",
@@ -732,7 +860,9 @@
       "secao": "3.3",
       "txt": "aula_3.3.4_privacidade_e_seguranca_de_dados_roteiro_audio.txt",
       "mp3": "aula_3.3.4_privacidade_e_seguranca_de_dados_roteiro_audio.mp3",
-      "mp3Bytes": 16414992
+      "mp3Bytes": 16414992,
+      "resumo": "aula_3.3.4_privacidade_e_seguranca_de_dados_resumo.md",
+      "resumoBytes": 8060
     },
     {
       "id": "aula_3.4.1_seguranca_de_aplicacoes_roteiro_audio",
@@ -743,7 +873,9 @@
       "secao": "3.4",
       "txt": "aula_3.4.1_seguranca_de_aplicacoes_roteiro_audio.txt",
       "mp3": "aula_3.4.1_seguranca_de_aplicacoes_roteiro_audio.mp3",
-      "mp3Bytes": 16758432
+      "mp3Bytes": 16758432,
+      "resumo": "aula_3.4.1_seguranca_de_aplicacoes_resumo.md",
+      "resumoBytes": 8805
     },
     {
       "id": "aula_3.4.2_testes_e_qualidade_roteiro_audio",
@@ -754,7 +886,9 @@
       "secao": "3.4",
       "txt": "aula_3.4.2_testes_e_qualidade_roteiro_audio.txt",
       "mp3": "aula_3.4.2_testes_e_qualidade_roteiro_audio.mp3",
-      "mp3Bytes": 13450032
+      "mp3Bytes": 13450032,
+      "resumo": "aula_3.4.2_testes_e_qualidade_resumo.md",
+      "resumoBytes": 7072
     },
     {
       "id": "aula_3.4.3_entrega_e_operacao_roteiro_audio",
@@ -765,7 +899,9 @@
       "secao": "3.4",
       "txt": "aula_3.4.3_entrega_e_operacao_roteiro_audio.txt",
       "mp3": "aula_3.4.3_entrega_e_operacao_roteiro_audio.mp3",
-      "mp3Bytes": 13424256
+      "mp3Bytes": 13424256,
+      "resumo": "aula_3.4.3_entrega_e_operacao_resumo.md",
+      "resumoBytes": 7333
     },
     {
       "id": "aula_3.4.4_gestao_de_produtos_e_governanca_roteiro_audio",
@@ -776,7 +912,9 @@
       "secao": "3.4",
       "txt": "aula_3.4.4_gestao_de_produtos_e_governanca_roteiro_audio.txt",
       "mp3": "aula_3.4.4_gestao_de_produtos_e_governanca_roteiro_audio.mp3",
-      "mp3Bytes": 12950208
+      "mp3Bytes": 12950208,
+      "resumo": "aula_3.4.4_gestao_de_produtos_e_governanca_resumo.md",
+      "resumoBytes": 7363
     },
     {
       "id": "aula_3.4.5_contratacao_e_fiscalizacao_de_solucoes_roteiro_audio",
@@ -787,7 +925,9 @@
       "secao": "3.4",
       "txt": "aula_3.4.5_contratacao_e_fiscalizacao_de_solucoes_roteiro_audio.txt",
       "mp3": "aula_3.4.5_contratacao_e_fiscalizacao_de_solucoes_roteiro_audio.mp3",
-      "mp3Bytes": 21029472
+      "mp3Bytes": 21029472,
+      "resumo": "aula_3.4.5_contratacao_e_fiscalizacao_de_solucoes_resumo.md",
+      "resumoBytes": 10786
     }
   ]
 }

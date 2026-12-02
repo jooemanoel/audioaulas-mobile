@@ -129,6 +129,28 @@ export async function textoDaAula(aula) {
   return texto;
 }
 
+/**
+ * Resumo da aula (Markdown): do disco se já baixado e do mesmo tamanho publicado no
+ * catálogo; senão, da release. Sem internet, usa a cópia antiga, se houver.
+ */
+export async function resumoDaAula(aula) {
+  garantirPasta();
+  const f = new File(pastaAulas, aula.resumo);
+  const emDia = f.exists && (!aula.resumoBytes || f.size === aula.resumoBytes);
+  if (emDia) return f.text();
+  try {
+    const resposta = await fetch(`${URL_BASE}/${aula.resumo}`);
+    if (!resposta.ok) throw new Error(`Não consegui baixar o resumo da aula (HTTP ${resposta.status}).`);
+    const texto = await resposta.text();
+    f.create({ overwrite: true });
+    f.write(texto);
+    return texto;
+  } catch (erro) {
+    if (f.exists) return f.text();
+    throw erro;
+  }
+}
+
 // ---------- Progresso ----------
 // { aulas: { [id]: { posicao, total, concluida, paragrafo, atualizadoEm } }, ultima, velocidade, geralEm }
 // geralEm: quando "ultima" ou "velocidade" mudaram (para a sincronização saber qual é a mais nova).

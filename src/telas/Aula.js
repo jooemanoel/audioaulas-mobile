@@ -1,10 +1,11 @@
 // Tela de uma aula: player do MP3 (se baixado) ou leitura com a voz do aparelho, e o texto.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from "react-native";
+import Resumo from "../componentes/Resumo";
 import { BarraPosicao, Botao, Mensagem, Opcoes, Progresso } from "../componentes/basicos";
 import { useEstilos } from "../estilos";
 import { formatarBytes, formatarTempo, paragrafos as dividir, rotuloItem } from "../nucleo/formatos.js";
-import { textoDaAula } from "../servicos/armazenamento";
+import { resumoDaAula, textoDaAula } from "../servicos/armazenamento";
 
 const VELOCIDADES = [0.8, 1, 1.25, 1.5, 1.75, 2].map((v) => ({ valor: v, rotulo: `${String(v).replace(".", ",")}x` }));
 
@@ -14,6 +15,9 @@ export default function Aula({ aula, grupos, situacao, p, reprodutor, downloads,
   const [erroTexto, setErroTexto] = useState(null);
   const [mostrarTexto, setMostrarTexto] = useState(false);
   const [usarVoz, setUsarVoz] = useState(false);
+  const [mostrarResumo, setMostrarResumo] = useState(false);
+  const [resumo, setResumo] = useState(null);
+  const [erroResumo, setErroResumo] = useState(null);
   const temAudio = situacao === "baixada" || situacao === "desatualizada";
   const modoVoz = !temAudio && (usarVoz || !aula.mp3);
   const precisaTexto = modoVoz || mostrarTexto;
@@ -30,6 +34,18 @@ export default function Aula({ aula, grupos, situacao, p, reprodutor, downloads,
       vivo = false;
     };
   }, [precisaTexto, texto, aula]);
+
+  // Baixa o resumo na primeira vez que ele é aberto (depois fica no aparelho).
+  useEffect(() => {
+    if (!mostrarResumo || resumo != null || !aula.resumo) return;
+    let vivo = true;
+    resumoDaAula(aula)
+      .then((t) => vivo && setResumo(t))
+      .catch((err) => vivo && setErroResumo(err?.message || String(err)));
+    return () => {
+      vivo = false;
+    };
+  }, [mostrarResumo, resumo, aula]);
 
   // Prepara o player certo ao abrir a aula, sem interromper outra aula que esteja tocando.
   const { abrirAudio, abrirVoz } = reprodutor;
@@ -99,6 +115,17 @@ export default function Aula({ aula, grupos, situacao, p, reprodutor, downloads,
       ) : null}
 
       <View style={[e.linha, { marginTop: 16 }]}>
+        {aula.resumo ? (
+          <Botao
+            compacto
+            secundario={!mostrarResumo}
+            titulo={mostrarResumo ? "Ocultar resumo" : "Resumo"}
+            onPress={() => {
+              setErroResumo(null);
+              setMostrarResumo((m) => !m);
+            }}
+          />
+        ) : null}
         {!modoVoz ? <Botao secundario compacto titulo={mostrarTexto ? "Ocultar texto" : "Mostrar texto"} onPress={() => setMostrarTexto((m) => !m)} /> : null}
         <Botao secundario compacto titulo={p?.concluida ? "Marcar como não concluída" : "Marcar como concluída"} onPress={() => aoConcluida(!p?.concluida)} />
         {temAudio ? (
@@ -115,6 +142,11 @@ export default function Aula({ aula, grupos, situacao, p, reprodutor, downloads,
           />
         ) : null}
       </View>
+
+      {mostrarResumo && erroResumo ? <Mensagem>{erroResumo}</Mensagem> : null}
+      {mostrarResumo && !resumo && !erroResumo ? <ActivityIndicator style={{ marginTop: 18 }} /> : null}
+      {mostrarResumo && resumo ? <Resumo markdown={resumo} /> : null}
+      {mostrarResumo && resumo && precisaTexto ? <Text style={[e.subtitulo, { marginTop: 24 }]}>Texto da aula</Text> : null}
 
       {erroTexto && precisaTexto ? <Mensagem>{erroTexto}</Mensagem> : null}
       {precisaTexto && texto ? (

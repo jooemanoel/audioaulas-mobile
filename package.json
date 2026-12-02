@@ -1,6 +1,6 @@
 {
   "name": "aulas-mobile",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "main": "index.js",
   "private": true,
   "description": "Aulas: aulas de estudo em áudio e texto, com progresso sincronizado pela conta única, com download dos MP3 pelo GitHub Releases e leitura em voz do aparelho como reserva (React Native/Expo)",

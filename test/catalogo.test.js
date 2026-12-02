@@ -33,6 +33,7 @@ test("gerarCatalogo ordena, liga TXT ao MP3 e marca aulas sem áudio", () => {
       "aula_1.2.1_dois_roteiro_audio.mp3",
       "aula_1.4.1_org_parte2_roteiro_audio.txt",
       "aula_1.4.1_org_parte1_roteiro_audio.txt",
+      "aula_1.4.1_org_parte1_resumo.md",
       "outro.txt",
     ]) {
       writeFileSync(join(pasta, nome), "abc");
@@ -43,6 +44,9 @@ test("gerarCatalogo ordena, liga TXT ao MP3 e marca aulas sem áudio", () => {
     assert.equal(dois.titulo, "Fundamentos");
     assert.equal(dois.mp3, "aula_1.2.1_dois_roteiro_audio.mp3");
     assert.equal(dois.mp3Bytes, 3);
+    assert.equal(c.aulas[1].resumo, "aula_1.4.1_org_parte1_resumo.md");
+    assert.equal(c.aulas[1].resumoBytes, 3);
+    assert.equal(c.aulas[2].resumo, null);
     assert.equal(c.aulas[3].mp3, null);
     assert.equal(c.aulas[3].titulo, "Dez");
     assert.equal(c.grupos["1.2"], "Sociedade");

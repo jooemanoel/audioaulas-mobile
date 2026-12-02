@@ -1,4 +1,4 @@
-// Publica as aulas (MP3, TXT e catalogo.json) na release "audioaulas" do repositório
+// Publica as aulas (MP3, TXT, resumo e catalogo.json) na release "audioaulas" do repositório
 // jooemanoel/estudos, de onde o app baixa tudo. Envia só o que é novo ou mudou de tamanho.
 //
 // Uso: npm run publicar-aulas [-- <pasta das aulas> <conteudo.md>]
@@ -54,7 +54,7 @@ writeFileSync(destinoCatalogo, JSON.stringify(catalogo, null, 2) + "\n");
 garantirRelease();
 const publicados = assetsPublicados();
 const pendentes = catalogo.aulas
-  .flatMap((a) => [a.txt, a.mp3].filter(Boolean))
+  .flatMap((a) => [a.txt, a.mp3, a.resumo].filter(Boolean))
   .map((nome) => join(pastaAulas, nome))
   .filter((caminho) => publicados.get(caminho.split(/[\\/]/).pop()) !== statSync(caminho).size);
 

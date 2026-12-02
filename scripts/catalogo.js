@@ -6,6 +6,7 @@
 //
 // Cada aula é um TXT "aula_<item>_<nome>[_parteN][_roteiro_audio].txt". Se existir um MP3
 // com o mesmo nome, a aula tem áudio; senão, o app lê o texto com a voz do aparelho.
+// O resumo em Markdown fica em "aula_<item>_<nome>[_parteN]_resumo.md" (sem o "_roteiro_audio").
 const { existsSync, readdirSync, readFileSync, statSync, writeFileSync } = require("node:fs");
 const { join, resolve } = require("node:path");
 
@@ -74,6 +75,8 @@ function gerarCatalogo(pastaAulas, markdown) {
     const base = txt.slice(0, -4);
     const mp3 = `${base}.mp3`;
     const temMp3 = arquivos.includes(mp3);
+    const resumo = `${base.replace(/_roteiro_audio$/, "")}_resumo.md`;
+    const temResumo = arquivos.includes(resumo);
     const [modulo, secao] = [info.item.split(".")[0], info.item.split(".").slice(0, 2).join(".")];
     aulas.push({
       id: base,
@@ -85,6 +88,8 @@ function gerarCatalogo(pastaAulas, markdown) {
       txt,
       mp3: temMp3 ? mp3 : null,
       mp3Bytes: temMp3 ? statSync(join(pastaAulas, mp3)).size : 0,
+      resumo: temResumo ? resumo : null,
+      resumoBytes: temResumo ? statSync(join(pastaAulas, resumo)).size : 0,
     });
   }
   aulas.sort(comparar);
