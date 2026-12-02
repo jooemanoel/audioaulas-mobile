@@ -131,7 +131,11 @@ function PlayerAudio({ reprodutor, ativa, aoAtivar }) {
   const { status } = reprodutor;
   const [previa, setPrevia] = useState(null);
   if (!ativa) return <OutraAula titulo="Tocar esta aula" aoAtivar={aoAtivar} />;
-  if (!status.isLoaded) {
+  // Ao pular (15s/30s) ou arrastar a barra, o player do Android passa por "carregando"
+  // (isLoaded falso) por um instante. Trocar o player pelo indicador nessa hora encolhia
+  // e esticava a tela inteira, que parecia piscar. Por isso o indicador só aparece
+  // antes de o áudio ter carregado a primeira vez (sem duração conhecida).
+  if (!status.isLoaded && !(status.duration > 0)) {
     return (
       <View style={[e.cartao, { marginTop: 14, alignItems: "center" }]}>
         <ActivityIndicator />
@@ -162,7 +166,8 @@ function PlayerAudio({ reprodutor, ativa, aoAtivar }) {
         aoAvancar={() => reprodutor.pular(30)}
         rotuloAvancar="30s ↻"
       />
-      {status.isBuffering && status.playing ? <Text style={[e.textoSuave, { textAlign: "center" }]}>Carregando...</Text> : null}
+      {/* Linha de altura fixa: o aviso aparece e some sem empurrar o resto da tela. */}
+      <Text style={[e.textoSuave, { textAlign: "center", marginTop: 6 }]}>{status.isBuffering && status.playing ? "Carregando..." : " "}</Text>
       {status.error ? <Mensagem>{status.error}</Mensagem> : null}
     </View>
   );

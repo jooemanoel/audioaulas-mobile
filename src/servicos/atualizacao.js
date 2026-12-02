@@ -1,5 +1,5 @@
 // Aviso de versão nova do app: compara a versão instalada (app.json) com a release
-// marcada como "Latest" em github.com/jooemanoel/audioaulas-mobile.
+// marcada como "Latest" em github.com/jooemanoel/aulas-mobile.
 //
 // A API do GitHub sem login aceita 60 consultas por hora por IP; o app consulta no
 // máximo uma vez por hora (ao abrir e ao voltar para o app) e guarda a resposta,
@@ -29,7 +29,7 @@ function gravarLocal(dados) {
 
 export const VERSAO_INSTALADA = config.expo.version;
 
-const URL_RELEASE = "https://api.github.com/repos/jooemanoel/audioaulas-mobile/releases/latest";
+const URL_RELEASE = "https://api.github.com/repos/jooemanoel/aulas-mobile/releases/latest";
 // Uma hora: com um dia, quem abriu o app logo antes de uma release só via o aviso no dia seguinte.
 const INTERVALO_MS = 60 * 60 * 1000;
 const TEMPO_LIMITE_MS = 10000;
@@ -84,7 +84,7 @@ export async function verificarAtualizacao() {
 // Pelo navegador, o download do APK às vezes chega a 100% e não termina (o download
 // paralelo do Chromium com o redirecionamento do GitHub). O app baixa sozinho, por uma
 // conexão do próprio Android, e abre o instalador do sistema com o arquivo.
-// Na primeira vez, o Android pede para permitir "instalar apps desconhecidos" do Audioaulas
+// Na primeira vez, o Android pede para permitir "instalar apps desconhecidos" do Aulas
 // (por isso a permissão REQUEST_INSTALL_PACKAGES no app.json).
 
 const PASTA_DOWNLOAD = "atualizacao"; // dentro do cache do app
@@ -114,7 +114,7 @@ export async function baixarEInstalar({ versao, url }, aoProgresso) {
   limparDownloads();
   const pasta = pastaDownload();
   pasta.create({ intermediates: true, idempotent: true });
-  const destino = new File(pasta, `audioaulas-${versao}.apk`);
+  const destino = new File(pasta, `aulas-${versao}.apk`);
   const arquivo = await File.downloadFileAsync(url, destino, {
     idempotent: true,
     onProgress: ({ bytesWritten, totalBytes }) => aoProgresso?.(totalBytes > 0 ? bytesWritten / totalBytes : null),

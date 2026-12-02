@@ -24,7 +24,14 @@ export function useProgresso() {
   }, []);
 
   /** Mescla campos gerais (ultima, velocidade). */
-  const atualizarGeral = useCallback((campos) => setProgresso((p) => ({ ...p, ...campos })), []);
+  const atualizarGeral = useCallback(
+    (campos) =>
+      setProgresso((p) => (Object.entries(campos).every(([c, v]) => p[c] === v) ? p : { ...p, ...campos, geralEm: Date.now() })),
+    [],
+  );
 
-  return { progresso, atualizarAula, atualizarGeral };
+  /** Troca o progresso inteiro por uma função dele (ex.: aplicar o que veio do servidor). */
+  const transformar = useCallback((f) => setProgresso(f), []);
+
+  return { progresso, atualizarAula, atualizarGeral, transformar };
 }

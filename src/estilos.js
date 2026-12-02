@@ -18,6 +18,11 @@ export const CORES = {
     erradoFundo: "#fbe9e7",
     aviso: "#8a5a00",
     avisoFundo: "#fff4d6",
+    // Barra superior e tela de login: padrão do listas, do fatura e do questoes.
+    superficie2: "#e9edf6",
+    barra: "#2f5bd3",
+    sobreBarra: "#ffffff",
+    botaoBarraAtivo: "rgba(255,255,255,0.26)",
   },
   escuro: {
     escuro: true,
@@ -34,6 +39,10 @@ export const CORES = {
     erradoFundo: "#3a1a18",
     aviso: "#ffd27a",
     avisoFundo: "#3a2e12",
+    superficie2: "#262a33",
+    barra: "#1d2129",
+    sobreBarra: "#d8e2ff",
+    botaoBarraAtivo: "rgba(255,255,255,0.16)",
   },
 };
 
@@ -52,8 +61,9 @@ function criarEstilos(c) {
   return StyleSheet.create({
     app: { flex: 1, backgroundColor: c.fundo },
     pagina: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 48, width: "100%", maxWidth: 760, alignSelf: "center" },
-    barra: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: c.borda, backgroundColor: c.superficie },
-    barraTitulo: { flex: 1, color: c.texto, fontSize: 18, fontWeight: "700" },
+    barra: { flexDirection: "row", alignItems: "center", gap: 4, height: 56, paddingLeft: 8, paddingRight: 8, backgroundColor: c.barra, elevation: 4, zIndex: 10 },
+    barraTitulo: { flex: 1, minWidth: 0, color: c.sobreBarra, fontSize: 19, fontWeight: "600", letterSpacing: 0.3 },
+    chipOffline: { marginLeft: 4, paddingVertical: 2, paddingHorizontal: 10, borderRadius: 999, overflow: "hidden", backgroundColor: c.botaoBarraAtivo, color: c.sobreBarra, fontSize: 12, fontWeight: "600", letterSpacing: 0.5, textTransform: "uppercase" },
     titulo: { color: c.texto, fontSize: 22, fontWeight: "700", marginBottom: 6 },
     subtitulo: { color: c.texto, fontSize: 17, fontWeight: "700", marginTop: 18, marginBottom: 8 },
     texto: { color: c.texto, fontSize: 16, lineHeight: 24 },
@@ -78,5 +88,27 @@ function criarEstilos(c) {
     avisoTexto: { color: c.aviso, fontSize: 15, lineHeight: 22 },
     ok: { backgroundColor: c.certoFundo, borderRadius: 8, padding: 12, marginTop: 10 },
     okTexto: { color: c.certo, fontSize: 15 },
+
+    // ---------- Tela de login (padrão do listas, do fatura e do questoes) ----------
+    cartaoLogin: { marginBottom: 16, padding: 20, borderWidth: 1, borderColor: c.borda, borderRadius: 16, backgroundColor: c.superficie },
+    tituloCartao: { color: c.texto, fontSize: 20, fontWeight: "600", marginBottom: 16 },
+    formulario: { gap: 14 },
+    rotuloLogin: { color: c.textoSuave, fontSize: 14, fontWeight: "600", marginBottom: 6 },
+    campoLogin: { height: 48, paddingHorizontal: 16, borderWidth: 2, borderColor: c.borda, borderRadius: 12, backgroundColor: c.superficie2, color: c.texto, fontSize: 17 },
+    campoFocado: { borderColor: c.destaque },
+    campoComBotao: { justifyContent: "center" },
+    campoSenha: { paddingRight: 52 },
+    botaoDentroDoCampo: { position: "absolute", right: 2 },
+    dica: { color: c.textoSuave, fontSize: 13, marginTop: -4 },
+    informativo: { flexDirection: "row", gap: 16, alignItems: "flex-start" },
+    negrito: { fontWeight: "700" },
+    botaoPilula: { height: 48, paddingHorizontal: 24, borderRadius: 24, alignItems: "center", justifyContent: "center" },
+    botaoPilulaPrincipal: { backgroundColor: c.destaque },
+    botaoPilulaSecundario: { backgroundColor: c.superficie2 },
+    botaoPilulaTexto: { color: c.texto, fontSize: 16, fontWeight: "600" },
+    botaoPilulaTextoPrincipal: { color: c.sobreDestaque },
+    botaoPilulaTextoLink: { color: c.destaque },
+    pressionado: { opacity: 0.7 },
+    desativado: { opacity: 0.38 },
   });
 }

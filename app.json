@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Audioaulas",
-    "slug": "audioaulas",
-    "version": "1.0.2",
+    "name": "Aulas",
+    "slug": "aulas",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#f6f7f9",
     "ios": {
-      "bundleIdentifier": "com.jooemanoel.audioaulas",
+      "bundleIdentifier": "com.jooemanoel.aulas",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio"
@@ -16,8 +16,8 @@
       }
     },
     "android": {
-      "package": "com.jooemanoel.audioaulas",
-      "versionCode": 3,
+      "package": "com.jooemanoel.aulas",
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#2f5bd3",
         "foregroundImage": "./assets/android-icon-foreground.png",

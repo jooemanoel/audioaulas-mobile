@@ -28,6 +28,27 @@ function gravarJSON(arquivo, dados) {
   arquivo.write(JSON.stringify(dados));
 }
 
+// Arquivos JSON pequenos por nome (sessão, estado da sincronização).
+// Nenhuma falha aqui pode quebrar o app: na pior hipótese, nada é salvo.
+export const lerArquivo = (nome, padrao) => lerJSON(new File(Paths.document, nome), padrao);
+
+export function gravarArquivo(nome, dados) {
+  try {
+    gravarJSON(new File(Paths.document, nome), dados);
+  } catch {
+    // fica só na memória até a próxima gravação
+  }
+}
+
+export function apagarArquivo(nome) {
+  try {
+    const f = new File(Paths.document, nome);
+    if (f.exists) f.delete();
+  } catch {
+    // nada a fazer
+  }
+}
+
 // ---------- Catálogo ----------
 
 /** Catálogo salvo da última atualização, ou o que veio junto com o app (o mais novo dos dois). */
@@ -109,7 +130,8 @@ export async function textoDaAula(aula) {
 }
 
 // ---------- Progresso ----------
-// { aulas: { [id]: { posicao, total, concluida, paragrafo, atualizadoEm } }, ultima, velocidade }
+// { aulas: { [id]: { posicao, total, concluida, paragrafo, atualizadoEm } }, ultima, velocidade, geralEm }
+// geralEm: quando "ultima" ou "velocidade" mudaram (para a sincronização saber qual é a mais nova).
 
 export function lerProgresso() {
   const p = lerJSON(arquivoProgresso, {});

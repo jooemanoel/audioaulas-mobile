@@ -3,17 +3,21 @@
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BackHandler, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Alert, BackHandler, Pressable, Text, View } from "react-native";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
+import BotaoIcone from "./src/componentes/BotaoIcone";
 import { Barra } from "./src/componentes/basicos";
+import { encerrarSessao, useUsuario } from "./src/estado/sessao";
 import { useDownloads } from "./src/estado/useDownloads";
 import { useProgresso } from "./src/estado/useProgresso";
 import { useReprodutor } from "./src/estado/useReprodutor";
+import { useSincronia } from "./src/estado/useSincronia";
 import { useEstilos } from "./src/estilos";
 import { formatarTempo, rotuloItem } from "./src/nucleo/formatos.js";
 import { atualizarCatalogo, catalogoLocal, espacoUsado, excluirAudio, situacaoAudio } from "./src/servicos/armazenamento";
 import Aula from "./src/telas/Aula";
 import Lista from "./src/telas/Lista";
+import Login from "./src/telas/Login";
 
 export default function App() {
   return (
@@ -31,7 +35,16 @@ function Aplicativo() {
   const [versaoArquivos, setVersaoArquivos] = useState(0);
   const [atualizando, setAtualizando] = useState(false);
   const [mensagem, setMensagem] = useState(null);
-  const { progresso, atualizarAula, atualizarGeral } = useProgresso();
+  const { progresso, atualizarAula, atualizarGeral, transformar } = useProgresso();
+  const usuario = useUsuario();
+  const [pediuLogin, setPediuLogin] = useState(false);
+  const telaLogin = pediuLogin && !usuario;
+  const { sincronizacao } = useSincronia({
+    usuario,
+    progresso,
+    transformar,
+    aoAviso: (texto, tipo) => setMensagem({ tipo, texto }),
+  });
   const reprodutor = useReprodutor({ progresso, atualizarAula, atualizarGeral });
   const arquivosMudaram = useCallback(() => setVersaoArquivos((v) => v + 1), []);
   const downloads = useDownloads({ aoConcluir: arquivosMudaram });
@@ -73,17 +86,28 @@ function Aplicativo() {
   }, []);
 
   const voltar = useCallback(() => {
+    if (pediuLogin) {
+      setPediuLogin(false);
+      return true;
+    }
     if (!aberta) return false;
     setAberta(null);
     return true;
-  }, [aberta]);
+  }, [aberta, pediuLogin]);
+
+  function sair() {
+    Alert.alert("Sair da conta?", "O progresso continua neste aparelho, mas deixa de ser sincronizado.", [
+      { text: "Cancelar", style: "cancel" },
+      { text: "Sair", style: "destructive", onPress: encerrarSessao },
+    ]);
+  }
 
   useEffect(() => {
     const s = BackHandler.addEventListener("hardwareBackPress", voltar);
     return () => s.remove();
   }, [voltar]);
 
-  const aula = catalogo.aulas.find((a) => a.id === aberta);
+  const aula = telaLogin ? null : catalogo.aulas.find((a) => a.id === aberta);
   const atual = reprodutor.atual;
 
   function excluirAudioDa(a) {
@@ -103,11 +127,30 @@ function Aplicativo() {
   }
 
   return (
-    <View style={[e.app, { paddingTop: margens.top, paddingBottom: margens.bottom }]}>
-      <StatusBar style={cores.escuro ? "light" : "dark"} />
-      <Barra titulo={aula ? rotuloItem(aula) : "Audioaulas"} aoVoltar={aula ? voltar : null} />
+    <View style={[e.app, { paddingBottom: margens.bottom }]}>
+      <StatusBar style="light" />
+      <View style={{ backgroundColor: cores.barra, paddingTop: margens.top }}>
+        <Barra titulo={telaLogin ? "Conta" : aula ? rotuloItem(aula) : "Aulas"} aoVoltar={aula || telaLogin ? voltar : null}>
+          {usuario && sincronizacao.estado === "pendente" ? (
+            <Text style={e.chipOffline} accessibilityLabel="Offline: o progresso fica neste aparelho e é enviado depois">
+              Offline
+            </Text>
+          ) : null}
+          {/* O espaço do indicador fica reservado para o título não "pular". */}
+          <View style={{ width: 34, alignItems: "center" }}>
+            {sincronizacao.estado === "sincronizando" ? <ActivityIndicator size="small" color={cores.sobreBarra} accessibilityLabel="Sincronizando" /> : null}
+          </View>
+          {usuario ? (
+            <BotaoIcone icone="sair" rotulo={`Sair da conta ${usuario.nome}`} aoTocar={sair} cor={cores.sobreBarra} fundo="transparent" fundoAtivo={cores.botaoBarraAtivo} />
+          ) : !telaLogin ? (
+            <BotaoIcone icone="entrar" rotulo="Entrar" aoTocar={() => setPediuLogin(true)} cor={cores.sobreBarra} fundo="transparent" fundoAtivo={cores.botaoBarraAtivo} />
+          ) : null}
+        </Barra>
+      </View>
       <View style={{ flex: 1 }}>
-        {aula ? (
+        {telaLogin ? (
+          <Login aoVoltar={() => setPediuLogin(false)} aoEntrar={() => setPediuLogin(false)} />
+        ) : aula ? (
           <Aula
             key={aula.id}
             aula={aula}
@@ -137,7 +180,7 @@ function Aplicativo() {
           />
         )}
       </View>
-      {!aula && atual ? <MiniPlayer reprodutor={reprodutor} aoAbrir={() => setAberta(atual.aula.id)} /> : null}
+      {!aula && !telaLogin && atual ? <MiniPlayer reprodutor={reprodutor} aoAbrir={() => setAberta(atual.aula.id)} /> : null}
     </View>
   );
 }

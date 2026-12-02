@@ -26,8 +26,8 @@ function garantirRelease() {
     console.log(`Criando a release "${TAG}" em ${REPOSITORIO}...`);
     gh([
       "release", "create", TAG, "-R", REPOSITORIO,
-      "--title", "Audioaulas",
-      "--notes", "Arquivos das audioaulas usados pelo app Audioaulas (audioaulas-mobile). Atualizada com `npm run publicar-aulas`.",
+      "--title", "Aulas",
+      "--notes", "Arquivos das audioaulas usados pelo app Aulas (aulas-mobile). Atualizada com `npm run publicar-aulas`.",
       "--latest=false",
     ]);
   }

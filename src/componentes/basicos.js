@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useEstilos } from "../estilos";
+import BotaoIcone from "./BotaoIcone";
 
 export function Botao({ titulo, onPress, secundario, desativado, estilo, rotuloAcessivel, compacto }) {
   const { e } = useEstilos();
@@ -62,17 +63,15 @@ export function Mensagem({ tipo = "erro", children }) {
   );
 }
 
-/** Barra superior com "voltar" e ações. */
+/** Barra superior (padrão do listas, do fatura e do questoes) com "voltar" e ações à direita. */
 export function Barra({ titulo, aoVoltar, children }) {
   const { e, cores } = useEstilos();
   return (
-    <View style={e.barra}>
+    <View style={[e.barra, !aoVoltar && { paddingLeft: 16 }]}>
       {aoVoltar ? (
-        <Pressable accessibilityRole="button" accessibilityLabel="Voltar" onPress={aoVoltar} hitSlop={12} style={{ padding: 6 }}>
-          <Text style={{ color: cores.destaque, fontSize: 22, fontWeight: "700" }}>‹</Text>
-        </Pressable>
+        <BotaoIcone icone="voltar" rotulo="Voltar" aoTocar={aoVoltar} cor={cores.sobreBarra} fundo="transparent" fundoAtivo={cores.botaoBarraAtivo} />
       ) : null}
-      <Text style={e.barraTitulo} numberOfLines={1}>
+      <Text style={e.barraTitulo} numberOfLines={1} accessibilityRole="header">
         {titulo}
       </Text>
       {children}

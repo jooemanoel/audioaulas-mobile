@@ -66,7 +66,7 @@ export function useReprodutor({ progresso, atualizarAula, atualizarGeral }) {
       player.replace({ uri: uriAudio(aula) });
       player.setActiveForLockScreen(
         true,
-        { title: `${aula.item} ${aula.titulo}${aula.parte ? ` (parte ${aula.parte})` : ""}`, artist: "Audioaulas" },
+        { title: `${aula.item} ${aula.titulo}${aula.parte ? ` (parte ${aula.parte})` : ""}`, artist: "Aulas" },
         { showSeekBackward: true, showSeekForward: true },
       );
       setAtual({ aula, modo: "audio" });
@@ -153,13 +153,13 @@ export function useReprodutor({ progresso, atualizarAula, atualizarGeral }) {
 
   // ---------- Velocidade (vale para os dois modos) ----------
 
-  const mudarVelocidade = useCallback(
-    (v) => {
-      atualizarGeral({ velocidade: v });
-      if (ref.current.atual?.modo === "audio") player.setPlaybackRate(v);
-    },
-    [player, atualizarGeral],
-  );
+  const mudarVelocidade = useCallback((v) => atualizarGeral({ velocidade: v }), [atualizarGeral]);
+
+  // Aplica a velocidade no áudio, inclusive quando ela chega de outro aparelho pela sincronização.
+  // (Ao carregar uma aula, quem aplica é o efeito da busca pela posição salva.)
+  useEffect(() => {
+    if (ref.current.atual?.modo === "audio" && ref.current.status.isLoaded) player.setPlaybackRate(velocidade);
+  }, [velocidade, player]);
 
   // ---------- Voz do aparelho ----------
 
