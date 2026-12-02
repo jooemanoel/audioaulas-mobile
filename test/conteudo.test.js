@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { catalogoValido, migrarProgresso, nomeTexto, prepararCatalogo, urlCatalogo } from "../src/nucleo/conteudo.js";
+import { catalogoValido, migrarProgresso, nomeTexto, prepararCatalogo, soTexto, urlArquivo, urlCatalogo } from "../src/nucleo/conteudo.js";
 
 const publicado = {
   concurso: "cgu-2026",
@@ -65,4 +65,19 @@ test("migrarProgresso não mexe no que já está no formato novo", () => {
   assert.equal(migrarProgresso(novo, ANTIGOS), novo);
   const vazio = { aulas: {}, ultima: null, velocidade: 1 };
   assert.equal(migrarProgresso(vazio, ANTIGOS), vazio);
+});
+
+test("aula em texto formatado, sem áudio, que agrupa itens", () => {
+  const c = prepararCatalogo({
+    ...publicado,
+    aulas: [{ id: "1.1.1", item: "1.1.1", itens: ["1.1.1", "1.1.2", "1.1.14"], parte: null, titulo: "Leitura", modulo: "1", secao: "1.1", texto: "aulas/1.1.1/aula.md", textoHash: "eee555", roteiro: null, roteiroHash: null, resumo: null, mp3: null, mp3Bytes: 0 }],
+  });
+  const [a] = c.aulas;
+  assert.equal(a.urlTexto, "https://jooemanoel.github.io/aulas-conteudo/concursos/cgu-2026/aulas/1.1.1/aula.md?v=eee555");
+  assert.equal(a.urlRoteiro, null);
+  assert.equal(soTexto(a), true);
+  assert.equal(urlArquivo(a, "texto"), a.urlTexto);
+  assert.equal(nomeTexto(a, "texto"), "1.1.1.texto.eee555.md");
+  assert.equal(soTexto(prepararCatalogo(publicado).aulas[0]), false);
+  assert.deepEqual(prepararCatalogo(publicado).aulas[0].itens, ["1.4.1"], "catálogo antigo, sem itens");
 });

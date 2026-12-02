@@ -1,15 +1,66 @@
 // Tela de uma aula: player do MP3 (se baixado) ou leitura com a voz do aparelho, e o texto.
+// Aulas só em texto formatado (aula.md, sem áudio) têm a tela AulaTexto.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from "react-native";
 import Resumo from "../componentes/Resumo";
 import { BarraPosicao, Botao, Mensagem, Opcoes, Progresso } from "../componentes/basicos";
 import { useEstilos } from "../estilos";
 import { formatarBytes, formatarTempo, paragrafos as dividir, rotuloItem } from "../nucleo/formatos.js";
-import { resumoDaAula, textoDaAula } from "../servicos/armazenamento";
+import { soTexto } from "../nucleo/conteudo.js";
+import { aulaEmTexto, resumoDaAula, textoDaAula } from "../servicos/armazenamento";
 
 const VELOCIDADES = [0.8, 1, 1.25, 1.5, 1.75, 2].map((v) => ({ valor: v, rotulo: `${String(v).replace(".", ",")}x` }));
 
-export default function Aula({ aula, grupos, situacao, p, reprodutor, downloads, aoConcluida, aoExcluirAudio }) {
+export default function Aula(props) {
+  return soTexto(props.aula) ? <AulaTexto {...props} /> : <AulaComAudio {...props} />;
+}
+
+function AulaTexto({ aula, grupos, p, aoConcluida }) {
+  const { e, cores } = useEstilos();
+  const [texto, setTexto] = useState(null);
+  const [erro, setErro] = useState(null);
+  const [tentativa, setTentativa] = useState(0);
+  useEffect(() => {
+    let vivo = true;
+    aulaEmTexto(aula)
+      .then((t) => vivo && setTexto(t))
+      .catch((err) => vivo && setErro(err?.message || String(err)));
+    return () => {
+      vivo = false;
+    };
+  }, [aula, tentativa]);
+  const botaoConcluida = (
+    <Botao secundario compacto titulo={p?.concluida ? "Marcar como não concluída" : "Marcar como concluída"} onPress={() => aoConcluida(!p?.concluida)} />
+  );
+  return (
+    <ScrollView contentContainerStyle={e.pagina}>
+      <Text style={[e.textoSuave, { fontWeight: "700" }]}>
+        {rotuloItem(aula)} · {grupos[aula.secao] ?? ""}
+      </Text>
+      <Text style={e.titulo}>{aula.titulo}</Text>
+      {p?.concluida ? <Text style={[e.textoSuave, { color: cores.certo, fontWeight: "700" }]}>✓ Concluída</Text> : null}
+      <View style={[e.linha, { marginTop: 12 }]}>{botaoConcluida}</View>
+      {erro ? (
+        <View style={{ marginTop: 12, gap: 8 }}>
+          <Mensagem>{erro}</Mensagem>
+          <Botao secundario compacto titulo="Tentar de novo" estilo={{ alignSelf: "flex-start" }} onPress={() => {
+              setErro(null);
+              setTentativa((t) => t + 1);
+            }} />
+        </View>
+      ) : !texto ? (
+        <ActivityIndicator style={{ marginTop: 18 }} />
+      ) : (
+        <>
+          <Resumo markdown={texto} />
+          <View style={[e.linha, { marginTop: 24 }]}>{botaoConcluida}</View>
+        </>
+      )}
+    </ScrollView>
+  );
+}
+
+function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConcluida, aoExcluirAudio }) {
   const { e, cores } = useEstilos();
   const [texto, setTexto] = useState(null);
   const [erroTexto, setErroTexto] = useState(null);

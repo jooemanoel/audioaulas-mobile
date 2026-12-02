@@ -17,9 +17,11 @@ export function formatarBytes(bytes) {
   return mb >= 1000 ? `${(mb / 1000).toFixed(1).replace(".", ",")} GB` : `${Math.max(1, Math.round(mb))} MB`;
 }
 
-/** "1.4.1" + parte 2 → "1.4.1 · parte 2" */
+/** "1.4.1" + parte 2 → "1.4.1 · parte 2"; aula que agrupa itens → "1.1.1, 1.1.2 e 1.1.14" */
 export function rotuloItem(aula) {
-  return aula.parte ? `${aula.item} · parte ${aula.parte}` : aula.item;
+  const itens = aula.itens?.length > 1 ? aula.itens : [aula.item];
+  const nome = itens.length > 1 ? `${itens.slice(0, -1).join(", ")} e ${itens.at(-1)}` : itens[0];
+  return aula.parte ? `${nome} · parte ${aula.parte}` : nome;
 }
 
 /**

@@ -13,6 +13,7 @@ import { useProgresso } from "./src/estado/useProgresso";
 import { useReprodutor } from "./src/estado/useReprodutor";
 import { useSincronia } from "./src/estado/useSincronia";
 import { useEstilos } from "./src/estilos";
+import { soTexto } from "./src/nucleo/conteudo.js";
 import { formatarTempo, rotuloItem } from "./src/nucleo/formatos.js";
 import {
   atualizarCatalogo,
@@ -235,6 +236,8 @@ function Aplicativo() {
             aoAbrir={(a) => {
               setMensagem(null);
               setAberta(a.id);
+              // Aulas com áudio viram "a última" ao tocar; as em texto, ao abrir.
+              if (soTexto(a) && progresso.ultima !== a.id) atualizarGeral({ ultima: a.id });
             }}
             aoAtualizar={atualizarManual}
             aoExcluirTodos={excluirTodos}

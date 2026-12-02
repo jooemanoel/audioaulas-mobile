@@ -1,6 +1,6 @@
 {
   "concurso": "cgu-2026",
-  "versao": "2026-12-02T21:41:39.845Z",
+  "versao": "2026-12-02T22:20:38.293Z",
   "audios": "https://github.com/jooemanoel/aulas-conteudo/releases/download/aulas-cgu-2026/",
   "grupos": {
     "1": "Conhecimentos básicos",
@@ -26,8 +26,13 @@
       "item": "1.1.1",
       "parte": null,
       "titulo": "Estado e legitimidade",
+      "itens": [
+        "1.1.1"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.1/roteiro.txt",
       "roteiroHash": "2cf68dcca703",
       "resumo": "aulas/1.1.1/resumo.md",
@@ -41,8 +46,13 @@
       "item": "1.1.2",
       "parte": null,
       "titulo": "Democracia e representação",
+      "itens": [
+        "1.1.2"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.2/roteiro.txt",
       "roteiroHash": "42c1f62e346f",
       "resumo": "aulas/1.1.2/resumo.md",
@@ -56,8 +66,13 @@
       "item": "1.1.3",
       "parte": null,
       "titulo": "Federalismo e capacidades estatais",
+      "itens": [
+        "1.1.3"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.3/roteiro.txt",
       "roteiroHash": "ef77a0849f2e",
       "resumo": "aulas/1.1.3/resumo.md",
@@ -71,8 +86,13 @@
       "item": "1.1.4",
       "parte": null,
       "titulo": "Ordem constitucional e direitos",
+      "itens": [
+        "1.1.4"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.4/roteiro.txt",
       "roteiroHash": "d1e0ac92cbaf",
       "resumo": "aulas/1.1.4/resumo.md",
@@ -86,8 +106,13 @@
       "item": "1.1.5",
       "parte": null,
       "titulo": "Valor público e controle",
+      "itens": [
+        "1.1.5"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.5/roteiro.txt",
       "roteiroHash": "08b8504f83d4",
       "resumo": "aulas/1.1.5/resumo.md",
@@ -101,8 +126,13 @@
       "item": "1.1.6",
       "parte": null,
       "titulo": "Corrupção como fenômeno político e social",
+      "itens": [
+        "1.1.6"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.6/roteiro.txt",
       "roteiroHash": "8f5ccbf0f756",
       "resumo": "aulas/1.1.6/resumo.md",
@@ -116,8 +146,13 @@
       "item": "1.1.7",
       "parte": null,
       "titulo": "Mecanismos de reprodução e captura",
+      "itens": [
+        "1.1.7"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.7/roteiro.txt",
       "roteiroHash": "637b7016bef8",
       "resumo": "aulas/1.1.7/resumo.md",
@@ -131,8 +166,13 @@
       "item": "1.1.8",
       "parte": null,
       "titulo": "Consequências e respostas à corrupção",
+      "itens": [
+        "1.1.8"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.8/roteiro.txt",
       "roteiroHash": "85123cdc0297",
       "resumo": "aulas/1.1.8/resumo.md",
@@ -146,8 +186,13 @@
       "item": "1.1.9",
       "parte": null,
       "titulo": "Estado e modelos de desenvolvimento econômico",
+      "itens": [
+        "1.1.9"
+      ],
       "modulo": "1",
       "secao": "1.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.1.9/roteiro.txt",
       "roteiroHash": "0ee7f4455faa",
       "resumo": "aulas/1.1.9/resumo.md",
@@ -161,8 +206,13 @@
       "item": "1.2.1",
       "parte": null,
       "titulo": "Fundamentos sociológicos",
+      "itens": [
+        "1.2.1"
+      ],
       "modulo": "1",
       "secao": "1.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.2.1/roteiro.txt",
       "roteiroHash": "8ea6bd8600db",
       "resumo": "aulas/1.2.1/resumo.md",
@@ -176,8 +226,13 @@
       "item": "1.2.2",
       "parte": null,
       "titulo": "Formação social e cidadania no Brasil",
+      "itens": [
+        "1.2.2"
+      ],
       "modulo": "1",
       "secao": "1.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.2.2/roteiro.txt",
       "roteiroHash": "644d88b5c99b",
       "resumo": "aulas/1.2.2/resumo.md",
@@ -191,8 +246,13 @@
       "item": "1.2.3",
       "parte": null,
       "titulo": "População, território e trabalho",
+      "itens": [
+        "1.2.3"
+      ],
       "modulo": "1",
       "secao": "1.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.2.3/roteiro.txt",
       "roteiroHash": "100a798e2b3d",
       "resumo": "aulas/1.2.3/resumo.md",
@@ -206,8 +266,13 @@
       "item": "1.2.4",
       "parte": null,
       "titulo": "Diversidade e acesso a direitos",
+      "itens": [
+        "1.2.4"
+      ],
       "modulo": "1",
       "secao": "1.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.2.4/roteiro.txt",
       "roteiroHash": "907ea02900b3",
       "resumo": "aulas/1.2.4/resumo.md",
@@ -221,8 +286,13 @@
       "item": "1.2.5",
       "parte": null,
       "titulo": "Desenvolvimento e realidade brasileira",
+      "itens": [
+        "1.2.5"
+      ],
       "modulo": "1",
       "secao": "1.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.2.5/roteiro.txt",
       "roteiroHash": "bb586a97842b",
       "resumo": "aulas/1.2.5/resumo.md",
@@ -236,8 +306,13 @@
       "item": "1.3.1",
       "parte": null,
       "titulo": "Fundamentos da ética pública",
+      "itens": [
+        "1.3.1"
+      ],
       "modulo": "1",
       "secao": "1.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.3.1/roteiro.txt",
       "roteiroHash": "21190e279dde",
       "resumo": "aulas/1.3.1/resumo.md",
@@ -251,8 +326,13 @@
       "item": "1.3.2",
       "parte": null,
       "titulo": "Deveres profissionais",
+      "itens": [
+        "1.3.2"
+      ],
       "modulo": "1",
       "secao": "1.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.3.2/roteiro.txt",
       "roteiroHash": "5576fee1afe9",
       "resumo": "aulas/1.3.2/resumo.md",
@@ -266,8 +346,13 @@
       "item": "1.3.3",
       "parte": null,
       "titulo": "Conflitos de interesses e imparcialidade",
+      "itens": [
+        "1.3.3"
+      ],
       "modulo": "1",
       "secao": "1.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.3.3/roteiro.txt",
       "roteiroHash": "ef4ebe1e8fe3",
       "resumo": "aulas/1.3.3/resumo.md",
@@ -281,8 +366,13 @@
       "item": "1.3.4",
       "parte": null,
       "titulo": "Relações de trabalho e atendimento",
+      "itens": [
+        "1.3.4"
+      ],
       "modulo": "1",
       "secao": "1.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.3.4/roteiro.txt",
       "roteiroHash": "80cd2571be28",
       "resumo": "aulas/1.3.4/resumo.md",
@@ -296,8 +386,13 @@
       "item": "1.3.5",
       "parte": null,
       "titulo": "Integridade como responsabilidade institucional",
+      "itens": [
+        "1.3.5"
+      ],
       "modulo": "1",
       "secao": "1.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.3.5/roteiro.txt",
       "roteiroHash": "577958e92973",
       "resumo": "aulas/1.3.5/resumo.md",
@@ -311,8 +406,13 @@
       "item": "1.4.1",
       "parte": 1,
       "titulo": "Organização administrativa",
+      "itens": [
+        "1.4.1"
+      ],
       "modulo": "1",
       "secao": "1.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.4.1-p1/roteiro.txt",
       "roteiroHash": "4506cb56363c",
       "resumo": "aulas/1.4.1-p1/resumo.md",
@@ -326,8 +426,13 @@
       "item": "1.4.1",
       "parte": 2,
       "titulo": "Organização administrativa",
+      "itens": [
+        "1.4.1"
+      ],
       "modulo": "1",
       "secao": "1.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.4.1-p2/roteiro.txt",
       "roteiroHash": "cdac28a331c8",
       "resumo": "aulas/1.4.1-p2/resumo.md",
@@ -341,8 +446,13 @@
       "item": "1.4.2",
       "parte": null,
       "titulo": "Modelos de administração",
+      "itens": [
+        "1.4.2"
+      ],
       "modulo": "1",
       "secao": "1.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.4.2/roteiro.txt",
       "roteiroHash": "f227006dc2f4",
       "resumo": "aulas/1.4.2/resumo.md",
@@ -356,8 +466,13 @@
       "item": "1.4.3",
       "parte": null,
       "titulo": "Políticas públicas",
+      "itens": [
+        "1.4.3"
+      ],
       "modulo": "1",
       "secao": "1.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.4.3/roteiro.txt",
       "roteiroHash": "51102c04880b",
       "resumo": "aulas/1.4.3/resumo.md",
@@ -371,8 +486,13 @@
       "item": "1.4.4",
       "parte": null,
       "titulo": "Planejamento e recursos",
+      "itens": [
+        "1.4.4"
+      ],
       "modulo": "1",
       "secao": "1.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.4.4/roteiro.txt",
       "roteiroHash": "69a2e8c0ee4a",
       "resumo": "aulas/1.4.4/resumo.md",
@@ -386,8 +506,13 @@
       "item": "1.4.5",
       "parte": null,
       "titulo": "Serviços e transformação digital",
+      "itens": [
+        "1.4.5"
+      ],
       "modulo": "1",
       "secao": "1.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/1.4.5/roteiro.txt",
       "roteiroHash": "a02169fab872",
       "resumo": "aulas/1.4.5/resumo.md",
@@ -401,8 +526,13 @@
       "item": "2.1.1",
       "parte": null,
       "titulo": "Governança e responsabilidades",
+      "itens": [
+        "2.1.1"
+      ],
       "modulo": "2",
       "secao": "2.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.1.1/roteiro.txt",
       "roteiroHash": "197b37d71b49",
       "resumo": "aulas/2.1.1/resumo.md",
@@ -416,8 +546,13 @@
       "item": "2.1.2",
       "parte": null,
       "titulo": "Riscos e controles essenciais",
+      "itens": [
+        "2.1.2"
+      ],
       "modulo": "2",
       "secao": "2.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.1.2/roteiro.txt",
       "roteiroHash": "459dab2de56b",
       "resumo": "aulas/2.1.2/resumo.md",
@@ -431,8 +566,13 @@
       "item": "2.1.3",
       "parte": null,
       "titulo": "Integridade pública",
+      "itens": [
+        "2.1.3"
+      ],
       "modulo": "2",
       "secao": "2.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.1.3/roteiro.txt",
       "roteiroHash": "425d101615df",
       "resumo": "aulas/2.1.3/resumo.md",
@@ -446,8 +586,13 @@
       "item": "2.1.4",
       "parte": null,
       "titulo": "Integridade privada",
+      "itens": [
+        "2.1.4"
+      ],
       "modulo": "2",
       "secao": "2.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.1.4/roteiro.txt",
       "roteiroHash": "8cd3b837a2ce",
       "resumo": "aulas/2.1.4/resumo.md",
@@ -461,8 +606,13 @@
       "item": "2.1.5",
       "parte": null,
       "titulo": "Prevenção e melhoria institucional",
+      "itens": [
+        "2.1.5"
+      ],
       "modulo": "2",
       "secao": "2.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.1.5/roteiro.txt",
       "roteiroHash": "3b53969194d2",
       "resumo": "aulas/2.1.5/resumo.md",
@@ -476,8 +626,13 @@
       "item": "2.2.1",
       "parte": null,
       "titulo": "Acesso à informação",
+      "itens": [
+        "2.2.1"
+      ],
       "modulo": "2",
       "secao": "2.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.2.1/roteiro.txt",
       "roteiroHash": "238a00f7775f",
       "resumo": "aulas/2.2.1/resumo.md",
@@ -491,8 +646,13 @@
       "item": "2.2.2",
       "parte": null,
       "titulo": "Transparência e proteção de dados",
+      "itens": [
+        "2.2.2"
+      ],
       "modulo": "2",
       "secao": "2.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.2.2/roteiro.txt",
       "roteiroHash": "f8854460ca1e",
       "resumo": "aulas/2.2.2/resumo.md",
@@ -506,8 +666,13 @@
       "item": "2.2.3",
       "parte": null,
       "titulo": "Ouvidoria e proteção das pessoas",
+      "itens": [
+        "2.2.3"
+      ],
       "modulo": "2",
       "secao": "2.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.2.3/roteiro.txt",
       "roteiroHash": "33db198166bf",
       "resumo": "aulas/2.2.3/resumo.md",
@@ -521,8 +686,13 @@
       "item": "2.2.4",
       "parte": null,
       "titulo": "Participação e melhoria de serviços",
+      "itens": [
+        "2.2.4"
+      ],
       "modulo": "2",
       "secao": "2.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.2.4/roteiro.txt",
       "roteiroHash": "590a4cf6d33d",
       "resumo": "aulas/2.2.4/resumo.md",
@@ -536,8 +706,13 @@
       "item": "2.2.5",
       "parte": null,
       "titulo": "Integridade da informação e comunicação",
+      "itens": [
+        "2.2.5"
+      ],
       "modulo": "2",
       "secao": "2.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.2.5/roteiro.txt",
       "roteiroHash": "44387f1a0a8c",
       "resumo": "aulas/2.2.5/resumo.md",
@@ -551,8 +726,13 @@
       "item": "2.3.1",
       "parte": null,
       "titulo": "Decisão administrativa",
+      "itens": [
+        "2.3.1"
+      ],
       "modulo": "2",
       "secao": "2.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.3.1/roteiro.txt",
       "roteiroHash": "42b809099089",
       "resumo": "aulas/2.3.1/resumo.md",
@@ -566,8 +746,13 @@
       "item": "2.3.2",
       "parte": null,
       "titulo": "Processo e garantias",
+      "itens": [
+        "2.3.2"
+      ],
       "modulo": "2",
       "secao": "2.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.3.2/roteiro.txt",
       "roteiroHash": "99a3626478f4",
       "resumo": "aulas/2.3.2/resumo.md",
@@ -581,8 +766,13 @@
       "item": "2.3.3",
       "parte": null,
       "titulo": "Funções de controle e melhoria da gestão",
+      "itens": [
+        "2.3.3"
+      ],
       "modulo": "2",
       "secao": "2.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.3.3/roteiro.txt",
       "roteiroHash": "275a19cdb489",
       "resumo": "aulas/2.3.3/resumo.md",
@@ -596,8 +786,13 @@
       "item": "2.3.4",
       "parte": null,
       "titulo": "Responsabilização em nível introdutório",
+      "itens": [
+        "2.3.4"
+      ],
       "modulo": "2",
       "secao": "2.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.3.4/roteiro.txt",
       "roteiroHash": "078e6b2eaad5",
       "resumo": "aulas/2.3.4/resumo.md",
@@ -611,8 +806,13 @@
       "item": "2.3.5",
       "parte": null,
       "titulo": "Proteção e encaminhamento",
+      "itens": [
+        "2.3.5"
+      ],
       "modulo": "2",
       "secao": "2.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.3.5/roteiro.txt",
       "roteiroHash": "487fc48cd223",
       "resumo": "aulas/2.3.5/resumo.md",
@@ -626,8 +826,13 @@
       "item": "2.4.1",
       "parte": null,
       "titulo": "Perguntas e fontes",
+      "itens": [
+        "2.4.1"
+      ],
       "modulo": "2",
       "secao": "2.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.4.1/roteiro.txt",
       "roteiroHash": "1f1491d8569d",
       "resumo": "aulas/2.4.1/resumo.md",
@@ -641,8 +846,13 @@
       "item": "2.4.2",
       "parte": null,
       "titulo": "Leitura de dados e indicadores",
+      "itens": [
+        "2.4.2"
+      ],
       "modulo": "2",
       "secao": "2.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.4.2/roteiro.txt",
       "roteiroHash": "eefc9ee87d42",
       "resumo": "aulas/2.4.2/resumo.md",
@@ -656,8 +866,13 @@
       "item": "2.4.3",
       "parte": null,
       "titulo": "Inferências e erros de raciocínio",
+      "itens": [
+        "2.4.3"
+      ],
       "modulo": "2",
       "secao": "2.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.4.3/roteiro.txt",
       "roteiroHash": "fd9730189b22",
       "resumo": "aulas/2.4.3/resumo.md",
@@ -671,8 +886,13 @@
       "item": "2.4.4",
       "parte": null,
       "titulo": "Integridade da evidência e proteção",
+      "itens": [
+        "2.4.4"
+      ],
       "modulo": "2",
       "secao": "2.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.4.4/roteiro.txt",
       "roteiroHash": "a052d4711de6",
       "resumo": "aulas/2.4.4/resumo.md",
@@ -686,8 +906,13 @@
       "item": "2.5.1",
       "parte": null,
       "titulo": "Propósito, serviços e papéis",
+      "itens": [
+        "2.5.1"
+      ],
       "modulo": "2",
       "secao": "2.5",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.5.1/roteiro.txt",
       "roteiroHash": "6086bc308a3b",
       "resumo": "aulas/2.5.1/resumo.md",
@@ -701,8 +926,13 @@
       "item": "2.5.2",
       "parte": null,
       "titulo": "Ciclo do trabalho",
+      "itens": [
+        "2.5.2"
+      ],
       "modulo": "2",
       "secao": "2.5",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.5.2/roteiro.txt",
       "roteiroHash": "e0b49f1c247a",
       "resumo": "aulas/2.5.2/resumo.md",
@@ -716,8 +946,13 @@
       "item": "2.5.3",
       "parte": null,
       "titulo": "Evidência e conclusão",
+      "itens": [
+        "2.5.3"
+      ],
       "modulo": "2",
       "secao": "2.5",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.5.3/roteiro.txt",
       "roteiroHash": "f7eba71ff7d8",
       "resumo": "aulas/2.5.3/resumo.md",
@@ -731,8 +966,13 @@
       "item": "2.5.4",
       "parte": null,
       "titulo": "Comunicação e acompanhamento",
+      "itens": [
+        "2.5.4"
+      ],
       "modulo": "2",
       "secao": "2.5",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.5.4/roteiro.txt",
       "roteiroHash": "5162a17ade6b",
       "resumo": "aulas/2.5.4/resumo.md",
@@ -746,8 +986,13 @@
       "item": "2.5.5",
       "parte": null,
       "titulo": "Integração entre funções da CGU",
+      "itens": [
+        "2.5.5"
+      ],
       "modulo": "2",
       "secao": "2.5",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/2.5.5/roteiro.txt",
       "roteiroHash": "c34f522312ab",
       "resumo": "aulas/2.5.5/resumo.md",
@@ -761,8 +1006,13 @@
       "item": "3.1.1",
       "parte": null,
       "titulo": "Problemas e requisitos",
+      "itens": [
+        "3.1.1"
+      ],
       "modulo": "3",
       "secao": "3.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.1.1/roteiro.txt",
       "roteiroHash": "21d48de948dc",
       "resumo": "aulas/3.1.1/resumo.md",
@@ -776,8 +1026,13 @@
       "item": "3.1.2",
       "parte": null,
       "titulo": "Programação e correção",
+      "itens": [
+        "3.1.2"
+      ],
       "modulo": "3",
       "secao": "3.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.1.2/roteiro.txt",
       "roteiroHash": "943648f5a868",
       "resumo": "aulas/3.1.2/resumo.md",
@@ -791,8 +1046,13 @@
       "item": "3.1.3",
       "parte": null,
       "titulo": "Concorrência e processamento",
+      "itens": [
+        "3.1.3"
+      ],
       "modulo": "3",
       "secao": "3.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.1.3/roteiro.txt",
       "roteiroHash": "d78dabc769a6",
       "resumo": "aulas/3.1.3/resumo.md",
@@ -806,8 +1066,13 @@
       "item": "3.1.4",
       "parte": null,
       "titulo": "Interfaces e experiência do usuário",
+      "itens": [
+        "3.1.4"
+      ],
       "modulo": "3",
       "secao": "3.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.1.4/roteiro.txt",
       "roteiroHash": "6dc38c7cf739",
       "resumo": "aulas/3.1.4/resumo.md",
@@ -821,8 +1086,13 @@
       "item": "3.1.5",
       "parte": null,
       "titulo": "Manutenção e evolução",
+      "itens": [
+        "3.1.5"
+      ],
       "modulo": "3",
       "secao": "3.1",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.1.5/roteiro.txt",
       "roteiroHash": "ce53e5bf4573",
       "resumo": "aulas/3.1.5/resumo.md",
@@ -836,8 +1106,13 @@
       "item": "3.2.1",
       "parte": null,
       "titulo": "Arquiteturas de aplicações",
+      "itens": [
+        "3.2.1"
+      ],
       "modulo": "3",
       "secao": "3.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.2.1/roteiro.txt",
       "roteiroHash": "11bf4be687a7",
       "resumo": "aulas/3.2.1/resumo.md",
@@ -851,8 +1126,13 @@
       "item": "3.2.2",
       "parte": null,
       "titulo": "APIs e identidade",
+      "itens": [
+        "3.2.2"
+      ],
       "modulo": "3",
       "secao": "3.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.2.2/roteiro.txt",
       "roteiroHash": "0c6039699b00",
       "resumo": "aulas/3.2.2/resumo.md",
@@ -866,8 +1146,13 @@
       "item": "3.2.3",
       "parte": null,
       "titulo": "Comunicação e consistência",
+      "itens": [
+        "3.2.3"
+      ],
       "modulo": "3",
       "secao": "3.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.2.3/roteiro.txt",
       "roteiroHash": "fc8619f3fcda",
       "resumo": "aulas/3.2.3/resumo.md",
@@ -881,8 +1166,13 @@
       "item": "3.2.4",
       "parte": null,
       "titulo": "Integração com dados e IA",
+      "itens": [
+        "3.2.4"
+      ],
       "modulo": "3",
       "secao": "3.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.2.4/roteiro.txt",
       "roteiroHash": "e329ac4c13b6",
       "resumo": "aulas/3.2.4/resumo.md",
@@ -896,8 +1186,13 @@
       "item": "3.2.5",
       "parte": null,
       "titulo": "Confiabilidade das aplicações",
+      "itens": [
+        "3.2.5"
+      ],
       "modulo": "3",
       "secao": "3.2",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.2.5/roteiro.txt",
       "roteiroHash": "3b24a22aaab4",
       "resumo": "aulas/3.2.5/resumo.md",
@@ -911,8 +1206,13 @@
       "item": "3.3.1",
       "parte": 1,
       "titulo": "Modelagem e persistência",
+      "itens": [
+        "3.3.1"
+      ],
       "modulo": "3",
       "secao": "3.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.3.1-p1/roteiro.txt",
       "roteiroHash": "74891c32d123",
       "resumo": "aulas/3.3.1-p1/resumo.md",
@@ -926,8 +1226,13 @@
       "item": "3.3.1",
       "parte": 2,
       "titulo": "Modelagem e persistência",
+      "itens": [
+        "3.3.1"
+      ],
       "modulo": "3",
       "secao": "3.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.3.1-p2/roteiro.txt",
       "roteiroHash": "85021554f7b9",
       "resumo": "aulas/3.3.1-p2/resumo.md",
@@ -941,8 +1246,13 @@
       "item": "3.3.2",
       "parte": null,
       "titulo": "SQL e desempenho",
+      "itens": [
+        "3.3.2"
+      ],
       "modulo": "3",
       "secao": "3.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.3.2/roteiro.txt",
       "roteiroHash": "542dfc25e0d8",
       "resumo": "aulas/3.3.2/resumo.md",
@@ -956,8 +1266,13 @@
       "item": "3.3.3",
       "parte": 1,
       "titulo": "Fluxos e interoperabilidade",
+      "itens": [
+        "3.3.3"
+      ],
       "modulo": "3",
       "secao": "3.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.3.3-p1/roteiro.txt",
       "roteiroHash": "c043f2c230a7",
       "resumo": "aulas/3.3.3-p1/resumo.md",
@@ -971,8 +1286,13 @@
       "item": "3.3.3",
       "parte": 2,
       "titulo": "Fluxos e interoperabilidade",
+      "itens": [
+        "3.3.3"
+      ],
       "modulo": "3",
       "secao": "3.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.3.3-p2/roteiro.txt",
       "roteiroHash": "154bd135e037",
       "resumo": "aulas/3.3.3-p2/resumo.md",
@@ -986,8 +1306,13 @@
       "item": "3.3.4",
       "parte": null,
       "titulo": "Privacidade e segurança de dados",
+      "itens": [
+        "3.3.4"
+      ],
       "modulo": "3",
       "secao": "3.3",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.3.4/roteiro.txt",
       "roteiroHash": "90c79931e626",
       "resumo": "aulas/3.3.4/resumo.md",
@@ -1001,8 +1326,13 @@
       "item": "3.4.1",
       "parte": null,
       "titulo": "Segurança de aplicações",
+      "itens": [
+        "3.4.1"
+      ],
       "modulo": "3",
       "secao": "3.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.4.1/roteiro.txt",
       "roteiroHash": "81a48083bf49",
       "resumo": "aulas/3.4.1/resumo.md",
@@ -1016,8 +1346,13 @@
       "item": "3.4.2",
       "parte": null,
       "titulo": "Testes e qualidade",
+      "itens": [
+        "3.4.2"
+      ],
       "modulo": "3",
       "secao": "3.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.4.2/roteiro.txt",
       "roteiroHash": "22be413b6767",
       "resumo": "aulas/3.4.2/resumo.md",
@@ -1031,8 +1366,13 @@
       "item": "3.4.3",
       "parte": null,
       "titulo": "Entrega e operação",
+      "itens": [
+        "3.4.3"
+      ],
       "modulo": "3",
       "secao": "3.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.4.3/roteiro.txt",
       "roteiroHash": "306a1b41b5fd",
       "resumo": "aulas/3.4.3/resumo.md",
@@ -1046,8 +1386,13 @@
       "item": "3.4.4",
       "parte": null,
       "titulo": "Gestão de produtos e governança",
+      "itens": [
+        "3.4.4"
+      ],
       "modulo": "3",
       "secao": "3.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.4.4/roteiro.txt",
       "roteiroHash": "3690e2eb35fe",
       "resumo": "aulas/3.4.4/resumo.md",
@@ -1061,8 +1406,13 @@
       "item": "3.4.5",
       "parte": null,
       "titulo": "Contratação e fiscalização de soluções",
+      "itens": [
+        "3.4.5"
+      ],
       "modulo": "3",
       "secao": "3.4",
+      "texto": null,
+      "textoHash": null,
       "roteiro": "aulas/3.4.5/roteiro.txt",
       "roteiroHash": "ffda7d0aaa58",
       "resumo": "aulas/3.4.5/resumo.md",

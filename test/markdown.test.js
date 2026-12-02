@@ -27,3 +27,25 @@ test("o resumo piloto não sobra marcação sem interpretar", () => {
   assert.deepEqual(soltos, []);
   assert.ok(blocos.filter((b) => b.tipo === "titulo").length >= 2);
 });
+
+test("trechos reconhece itálico sem confundir com multiplicação", () => {
+  assert.deepEqual(trechos("a palavra *casa* é"), [{ texto: "a palavra " }, { texto: "casa", italico: true }, { texto: " é" }]);
+  assert.deepEqual(trechos("2 * 3 * 4"), [{ texto: "2 * 3 * 4" }]);
+  assert.deepEqual(trechos("**a *b* c**"), [{ texto: "a ", negrito: true }, { texto: "b", italico: true, negrito: true }, { texto: " c", negrito: true }]);
+});
+
+test("blocosMarkdown reconhece lista numerada, citação e separador", () => {
+  const b = blocosMarkdown("1. primeiro\n2) segundo\n\n> linha um\n> continua\n>\n> outro parágrafo\n\n---\n\ntexto");
+  assert.deepEqual(
+    b.map((x) => [x.tipo, x.numero ?? null]),
+    [["item", "1"], ["item", "2"], ["citacao", null], ["citacao", null], ["separador", null], ["paragrafo", null]],
+  );
+  assert.equal(b[2].partes[0].texto, "linha um continua");
+  assert.equal(b[3].partes[0].texto, "outro parágrafo");
+});
+
+test("item com '*' no início e itálico no começo do parágrafo", () => {
+  const b = blocosMarkdown("* item\n\n*Itálico* no início.");
+  assert.deepEqual(b.map((x) => x.tipo), ["item", "paragrafo"]);
+  assert.deepEqual(b[1].partes[0], { texto: "Itálico", italico: true });
+});

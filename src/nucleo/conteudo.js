@@ -1,4 +1,6 @@
 // Conteúdo das aulas (repositório aulas-conteudo): endereços e preparo do catálogo.
+// Cada aula tem um roteiro para áudio (roteiro.txt, com ou sem MP3), um texto formatado
+// (aula.md, para ler na tela) ou os dois. Uma aula pode cobrir vários itens do edital (itens).
 // JS puro, testado em test/conteudo.test.js.
 //
 // Roteiros, resumos e catálogos vêm do GitHub Pages; os MP3, da release "aulas-<concurso>".
@@ -29,7 +31,9 @@ export function prepararCatalogo(c) {
       idLocal: a.id,
       concurso,
       urlMp3: a.mp3 ? c.audios + a.mp3 : null,
-      urlRoteiro: urlDoConcurso(concurso, a.roteiro, a.roteiroHash),
+      itens: a.itens?.length ? a.itens : [a.item],
+      urlTexto: a.texto ? urlDoConcurso(concurso, a.texto, a.textoHash) : null,
+      urlRoteiro: a.roteiro ? urlDoConcurso(concurso, a.roteiro, a.roteiroHash) : null,
       urlResumo: a.resumo ? urlDoConcurso(concurso, a.resumo, a.resumoHash) : null,
     })),
   };
@@ -56,8 +60,17 @@ export function migrarProgresso(progresso, idsAntigos, concurso = "cgu-2026") {
   return { ...progresso, aulas, ultima, concurso: progresso.concurso ?? concurso };
 }
 
+const HASH = { roteiro: "roteiroHash", resumo: "resumoHash", texto: "textoHash" };
+const CAMPO_URL = { roteiro: "urlRoteiro", resumo: "urlResumo", texto: "urlTexto" };
+
+/** Endereço do roteiro (para áudio), do resumo ou da aula em texto formatado. */
+export const urlArquivo = (aula, tipo) => aula[CAMPO_URL[tipo]];
+
 /** Nome do arquivo de texto guardado no aparelho: muda quando o publicado muda. */
 export function nomeTexto(aula, tipo) {
-  const hash = tipo === "roteiro" ? aula.roteiroHash : aula.resumoHash;
+  const hash = aula[HASH[tipo]];
   return `${aula.idLocal}.${tipo}${hash ? `.${hash}` : ""}.${tipo === "roteiro" ? "txt" : "md"}`;
 }
+
+/** Aula para ler na tela (aula.md), sem áudio nem roteiro para a voz do aparelho. */
+export const soTexto = (aula) => !!aula.urlTexto && !aula.mp3;

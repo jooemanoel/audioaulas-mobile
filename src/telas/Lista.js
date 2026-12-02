@@ -4,6 +4,7 @@ import { Alert, Pressable, SectionList, Text, View } from "react-native";
 import AvisoAtualizacao from "../componentes/AvisoAtualizacao";
 import { Botao, Mensagem, Progresso } from "../componentes/basicos";
 import { useEstilos } from "../estilos";
+import { soTexto } from "../nucleo/conteudo.js";
 import { agruparPorSecao, formatarBytes, formatarTempo, fracaoOuvida, rotuloItem } from "../nucleo/formatos.js";
 
 export default function Lista({ catalogo, concurso, podeTrocar, aoTrocarConcurso, progresso, situacoes, downloads, atualizando, mensagem, espaco, aoAbrir, aoAtualizar, aoExcluirTodos }) {
@@ -114,7 +115,8 @@ export default function Lista({ catalogo, concurso, podeTrocar, aoTrocarConcurso
 
 function descreverProgresso(aula, p, situacao) {
   const partes = [];
-  if (!aula.mp3) partes.push("Sem áudio: leitura com a voz do aparelho");
+  if (soTexto(aula)) partes.push("Aula em texto");
+  else if (!aula.mp3) partes.push("Sem áudio: leitura com a voz do aparelho");
   else if (situacao === "baixada") partes.push("Baixada");
   else if (situacao === "desatualizada") partes.push("Nova versão do áudio");
   else partes.push(`Não baixada · ${formatarBytes(aula.mp3Bytes)}`);

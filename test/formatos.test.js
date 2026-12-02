@@ -59,3 +59,9 @@ test("fracaoOuvida para áudio, voz e concluída", () => {
   assert.equal(fracaoOuvida({ modo: "voz", paragrafo: 5, paragrafos: 10 }), 0.5);
   assert.equal(fracaoOuvida({ modo: "voz", paragrafo: 5, paragrafos: 10, concluida: true }), 1);
 });
+
+test("rotuloItem de aula que agrupa itens", () => {
+  assert.equal(rotuloItem({ item: "1.1.1", itens: ["1.1.1", "1.1.2", "1.1.14"], parte: null }), "1.1.1, 1.1.2 e 1.1.14");
+  assert.equal(rotuloItem({ item: "1.1.15", itens: ["1.1.15", "1.1.19"], parte: 2 }), "1.1.15 e 1.1.19 · parte 2");
+  assert.equal(rotuloItem({ item: "1.1.1", itens: ["1.1.1"], parte: null }), "1.1.1");
+});

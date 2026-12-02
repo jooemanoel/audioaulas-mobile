@@ -3,14 +3,14 @@
 //   concursos.json                       lista de concursos (última baixada)
 //   catalogos/<concurso>.json            catálogo publicado de cada concurso (última versão baixada)
 //   audios/<concurso>/<idLocal>.mp3      áudios baixados
-//   textos/<concurso>/<idLocal>.roteiro.<hash>.txt e .resumo.<hash>.md
+//   textos/<concurso>/<idLocal>.roteiro.<hash>.txt, .resumo.<hash>.md e .texto.<hash>.md
 //   progresso.json
 // O conteúdo vem do repositório aulas-conteudo (ver src/nucleo/conteudo.js).
 import { Directory, File, Paths } from "expo-file-system";
 import catalogoEmbutido from "../catalogo.json";
 import concursosEmbutidos from "../concursos.json";
 import idsAntigos from "../ids-antigos.json";
-import { catalogoValido, migrarProgresso, nomeTexto, prepararCatalogo, urlCatalogo, urlConcursos } from "../nucleo/conteudo.js";
+import { catalogoValido, migrarProgresso, nomeTexto, prepararCatalogo, urlArquivo, urlCatalogo, urlConcursos } from "../nucleo/conteudo.js";
 
 const arquivoConcursos = new File(Paths.document, "concursos.json");
 const arquivoProgresso = new File(Paths.document, "progresso.json");
@@ -176,8 +176,10 @@ export function espacoUsado(concurso) {
 
 // ---------- Textos ----------
 
+const NOME_TIPO = { roteiro: "texto", resumo: "resumo", texto: "texto" };
+
 /**
- * Roteiro ou resumo da aula: do disco se já baixado na versão publicada (o hash está no nome
+ * Roteiro, resumo ou aula em texto formatado: do disco se já baixado na versão publicada (o hash está no nome
  * do arquivo); senão, do GitHub Pages. Sem internet, usa uma versão antiga, se houver.
  */
 async function textoGuardado(aula, tipo) {
@@ -187,7 +189,7 @@ async function textoGuardado(aula, tipo) {
   const prefixo = `${aula.idLocal}.${tipo}`;
   const antigas = pasta.list().filter((i) => i instanceof File && i.name.startsWith(prefixo));
   try {
-    const resposta = await fetch(tipo === "roteiro" ? aula.urlRoteiro : aula.urlResumo);
+    const resposta = await fetch(urlArquivo(aula, tipo));
     if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
     const texto = await resposta.text();
     f.create({ overwrite: true });
@@ -196,12 +198,14 @@ async function textoGuardado(aula, tipo) {
     return texto;
   } catch (erro) {
     if (antigas.length) return antigas[0].text();
-    throw new Error(`Não consegui baixar o ${tipo === "roteiro" ? "texto" : "resumo"} da aula (${erro?.message || erro}).`);
+    throw new Error(`Não consegui baixar o ${NOME_TIPO[tipo]} da aula (${erro?.message || erro}).`);
   }
 }
 
 export const textoDaAula = (aula) => textoGuardado(aula, "roteiro");
 export const resumoDaAula = (aula) => textoGuardado(aula, "resumo");
+/** Aula em texto formatado (aula.md). */
+export const aulaEmTexto = (aula) => textoGuardado(aula, "texto");
 
 // ---------- Progresso ----------
 // { aulas: { [concurso/id]: { posicao, total, concluida, paragrafo, atualizadoEm } }, ultima, concurso, velocidade, geralEm }
