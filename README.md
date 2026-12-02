@@ -1,45 +1,39 @@
 # Aulas (mobile)
 
-App Android/iOS (React Native + Expo SDK 58) para estudar as **aulas do concurso da CGU**, hoje em áudio e texto.
+App Android/iOS (React Native + Expo SDK 58) para estudar **aulas por concurso**, em áudio e texto.
 Até a versão 1.0.2 se chamava Audioaulas (`com.jooemanoel.audioaulas`); a partir da 1.1.0 o pacote é `com.jooemanoel.aulas` e instala como app novo.
-O APK é leve: os áudios ficam na release [`audioaulas`](https://github.com/jooemanoel/estudos/releases/tag/audioaulas) do repositório **estudos** e o app baixa cada aula quando você pedir, para ouvir **offline**.
+O conteúdo fica no repositório [aulas-conteudo](https://github.com/jooemanoel/aulas-conteudo): roteiros, resumos e catálogos no GitHub Pages, áudios numa release por concurso. O APK é leve: o app baixa cada áudio quando você pedir, para ouvir **offline**.
+
+- **Vários concursos**: na primeira vez (se houver mais de um) o app pergunta qual; dá para trocar pela lista. O concurso escolhido é sincronizado com a conta.
 
 - Player com tela de bloqueio, áudio em segundo plano, ±15/30 s, barra de posição e velocidade de 0,8x a 2x.
 - Continua de onde parou em cada aula; marca aulas concluídas.
 - Mostra o texto da aula junto com o áudio.
 - Aulas sem MP3 (ou ainda não baixadas) podem ser ouvidas com a **voz do aparelho**, parágrafo a parágrafo, com o trecho lido destacado.
 - **Conta opcional** (a mesma do Listas, do Fatura e do Questões): com login, o progresso é sincronizado pela [aulas-api](https://github.com/jooemanoel/aulas-api) e continua em outro aparelho. Sem conta ou sem internet, tudo funciona com o progresso no aparelho.
-- Aulas novas aparecem sozinhas: o app busca o `catalogo.json` da release ao abrir, sem precisar de APK novo.
+- Aulas e concursos novos aparecem sozinhos: o app busca o `concursos.json` e o `catalogo.json` do concurso ao abrir, sem precisar de APK novo.
 
 ## Como funciona
 
 ```mermaid
 flowchart LR
-  subgraph PC[No computador]
-    A[estudos/aulas<br/>TXT + MP3] --> C[npm run publicar-aulas]
-    T[estudos/conteudo.md<br/>títulos] --> C
+  subgraph AC[aulas-conteudo]
+    G[Pages: concursos.json,<br/>catalogo.json, roteiros, resumos]
+    R[(Release aulas-&lt;concurso&gt;<br/>MP3)]
   end
-  C -->|gh release upload| R[(Release audioaulas<br/>em jooemanoel/estudos)]
   subgraph Cel[No celular]
-    R -->|catalogo.json ao abrir| L[Lista de aulas]
+    G -->|ao abrir| L[Concursos e lista de aulas]
     R -->|MP3 sob demanda| P[Player expo-audio]
-    R -->|TXT| V[Texto / voz do aparelho expo-speech]
+    G -->|roteiro e resumo| V[Texto / voz do aparelho expo-speech]
   end
 ```
 
-## Publicar aulas novas
+Aulas novas são publicadas no aulas-conteudo (ver o README de lá). O app embute uma cópia da lista de
+concursos e do catálogo da CGU para abrir sem internet na primeira vez; atualize essas cópias com
+`npm run conteudo` antes de gerar um APK.
 
-1. Coloque o TXT (e o MP3, se houver) em `estudos/aulas`, no padrão `aula_<item>_<nome>[_parteN][_roteiro_audio].txt` e `.mp3` com o mesmo nome.
-2. Rode:
-
-   ```
-   npm run publicar-aulas
-   ```
-
-   O script gera o catálogo (títulos tirados do `conteudo.md`), cria a release se não existir e envia **só** os arquivos novos ou que mudaram de tamanho. O `catalogo.json` vai por último.
-3. No app, a aula aparece ao abrir (ou em **Atualizar lista**).
-
-Para só regenerar o catálogo embutido no app (`src/catalogo.json`), sem enviar nada: `npm run catalogo`.
+Os ids das aulas no app levam o concurso (`cgu-2026/1.4.1-p2`). Na primeira abertura depois da 1.2, o
+progresso e os áudios já baixados são convertidos para o formato novo (`src/ids-antigos.json`), sem baixar nada de novo.
 
 ## Versão nova do app
 
@@ -56,7 +50,7 @@ do [app.json](app.json), com o `.apk` anexado (aumente também o `android.versio
 ## Progresso sincronizado
 
 O progresso fica sempre no aparelho (`progresso.json`), e o app funciona offline. Com login na
-[contas-api](https://github.com/jooemanoel/contas-api), as mudanças vão para a aulas-api (`POST /progresso`)
+[contas-api](https://github.com/jooemanoel/contas-api), as mudanças vão para a aulas-api (`POST /progresso?v=2`)
 ao abrir o app, ao entrar na conta, ao sair do app e, com ele aberto, no máximo uma vez por minuto.
 Cada aula guarda a data da última mudança, e a mescla fica com a mais recente (`src/nucleo/sincronia.js`).
 Ao entrar, o progresso feito sem conta neste aparelho vai para a conta; sair não apaga nada.
@@ -65,28 +59,29 @@ Sem internet, a barra mostra **Offline** e o envio fica para depois.
 ## Estrutura
 
 ```
-App.js                       lista ↔ aula, mini player, atualização do catálogo
+App.js                       concurso → lista ↔ aula, mini player, atualização do catálogo
 src/estado/useReprodutor.js  player do MP3 (expo-audio) e leitura em voz (expo-speech); salva a posição
 src/estado/useDownloads.js   fila de downloads com progresso e cancelamento
-src/estado/useProgresso.js   progresso por aula, última aula e velocidade (progresso.json)
+src/estado/useProgresso.js   progresso por aula, última aula, concurso e velocidade (progresso.json)
 src/estado/useSincronia.js   envio e recebimento do progresso (aulas-api), com login
 src/estado/sessao.js         sessão da conta única (sessao.json)
 src/servicos/api.js          contas-api (entrar, criar conta, renovar) e aulas-api
 src/nucleo/sincronia.js      mescla do progresso local com o do servidor, testada em test/
 src/telas/Login.js           entrar ou criar conta (opcional)
-src/servicos/armazenamento.js URLs da release, arquivos no aparelho, catálogo e textos
+src/servicos/armazenamento.js arquivos no aparelho: concursos, catálogos, textos, áudios; migração da 1.2
+src/nucleo/conteudo.js       endereços do aulas-conteudo e preparo do catálogo, testado em test/
 src/nucleo/formatos.js       funções puras (tempo, MB, parágrafos, agrupamento), testadas em test/
+src/telas/Concursos.js       escolha do concurso
 src/telas/Lista.js           aulas por seção do edital, downloads, "Continuar"
 src/telas/Aula.js            player, velocidade, texto, concluída, excluir áudio
-scripts/catalogo.js          gera src/catalogo.json a partir de estudos/aulas
-scripts/publicar-aulas.js    envia as aulas para a release audioaulas
+scripts/conteudo.js          copia do aulas-conteudo o que vai embutido no app
 ```
 
 ## Desenvolvimento
 
 ```
 npm install
-npm test          # testes das funções puras e do gerador de catálogo
+npm test          # testes das funções puras
 npm run lint
 npm run apk:local # APK de release em android/app/build/outputs/apk/release
 ```

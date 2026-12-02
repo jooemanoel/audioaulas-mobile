@@ -51,3 +51,11 @@ test("mesclar não perde aulas de nenhum lado", () => {
   const r = mesclar({ aulas: { x: { atualizadoEm: 1 } }, geral: null }, { aulas: { y: { atualizadoEm: 2 } }, geral: null });
   assert.deepEqual(Object.keys(r.aulas).sort(), ["x", "y"]);
 });
+
+test("o concurso escolhido vai e volta no bloco geral", () => {
+  const comConcurso = { aulas: {}, ultima: "cgu-2026/1.1.1", concurso: "cgu-2026", velocidade: 1, geralEm: 10 };
+  assert.deepEqual(paraEnvio(comConcurso, 0).geral, { atualizadoEm: 10, velocidade: 1, ultima: "cgu-2026/1.1.1", concurso: "cgu-2026" });
+  const r = aplicarRecebido(comConcurso, { aulas: {}, geral: { concurso: "ms-pss-2026-analista", velocidade: 1, atualizadoEm: 20 } });
+  assert.equal(r.concurso, "ms-pss-2026-analista");
+  assert.equal(r.ultima, "cgu-2026/1.1.1", "sem ultima no recebido, fica a local");
+});

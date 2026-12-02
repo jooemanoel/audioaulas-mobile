@@ -6,7 +6,7 @@ import { Botao, Mensagem, Progresso } from "../componentes/basicos";
 import { useEstilos } from "../estilos";
 import { agruparPorSecao, formatarBytes, formatarTempo, fracaoOuvida, rotuloItem } from "../nucleo/formatos.js";
 
-export default function Lista({ catalogo, progresso, situacoes, downloads, atualizando, mensagem, espaco, aoAbrir, aoAtualizar, aoExcluirTodos }) {
+export default function Lista({ catalogo, concurso, podeTrocar, aoTrocarConcurso, progresso, situacoes, downloads, atualizando, mensagem, espaco, aoAbrir, aoAtualizar, aoExcluirTodos }) {
   const { e, cores } = useEstilos();
   const secoes = useMemo(
     () => agruparPorSecao(catalogo).map((g, i, todos) => ({ ...g, novoModulo: i === 0 || todos[i - 1].modulo !== g.modulo, data: g.aulas })),
@@ -28,6 +28,14 @@ export default function Lista({ catalogo, progresso, situacoes, downloads, atual
   const cabecalho = (
     <View style={{ paddingTop: 12 }}>
       <AvisoAtualizacao />
+      {concurso ? (
+        <View style={[e.linha, { justifyContent: "space-between", alignItems: "center", marginBottom: 6 }]}>
+          <Text style={[e.texto, { fontWeight: "700", flex: 1 }]} numberOfLines={2}>
+            {concurso.nome}
+          </Text>
+          {podeTrocar ? <Botao secundario compacto titulo="Trocar" rotuloAcessivel="Trocar de concurso" onPress={aoTrocarConcurso} /> : null}
+        </View>
+      ) : null}
       {mensagem ? <Mensagem tipo={mensagem.tipo}>{mensagem.texto}</Mensagem> : null}
       {downloads.erro ? <Mensagem>{downloads.erro}</Mensagem> : null}
       {ultima ? (

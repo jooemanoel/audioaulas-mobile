@@ -1,9 +1,10 @@
 // Mescla do progresso local com o da aulas-api. JS puro, testado em test/sincronia.test.js.
 // mesclar() e trazNovidade() são iguais aos de aulas-api/src/progresso.js.
 //
-// No aparelho o progresso é { aulas, ultima, velocidade, geralEm }; na API, { aulas, geral }.
-// Cada aula e o "geral" (última aula e velocidade) guardam a data da última mudança, e a
-// mescla fica com a versão mais recente de cada um.
+// No aparelho o progresso é { aulas, ultima, concurso, velocidade, geralEm }; na API, { aulas, geral }.
+// Os ids das aulas levam o concurso ("cgu-2026/1.4.1-p2").
+// Cada aula e o "geral" (última aula, concurso escolhido e velocidade) guardam a data da
+// última mudança, e a mescla fica com a versão mais recente de cada um.
 
 const maisNova = (a, b) => (!a ? b : !b ? a : (b.atualizadoEm ?? 0) > (a.atualizadoEm ?? 0) ? b : a);
 
@@ -39,7 +40,14 @@ export function paraEnvio(progresso, desde = 0) {
   }
   const geralEm = progresso.geralEm ?? 0;
   const geral =
-    geralEm > desde ? { atualizadoEm: geralEm, velocidade: progresso.velocidade ?? 1, ...(progresso.ultima ? { ultima: progresso.ultima } : {}) } : null;
+    geralEm > desde
+      ? {
+          atualizadoEm: geralEm,
+          velocidade: progresso.velocidade ?? 1,
+          ...(progresso.ultima ? { ultima: progresso.ultima } : {}),
+          ...(progresso.concurso ? { concurso: progresso.concurso } : {}),
+        }
+      : null;
   return { aulas, geral };
 }
 
@@ -53,7 +61,9 @@ export function temPendencias(progresso, desde = 0) {
 export function aplicarRecebido(progresso, recebido) {
   const local = {
     aulas: progresso.aulas ?? {},
-    geral: progresso.geralEm ? { atualizadoEm: progresso.geralEm, ultima: progresso.ultima, velocidade: progresso.velocidade } : null,
+    geral: progresso.geralEm
+      ? { atualizadoEm: progresso.geralEm, ultima: progresso.ultima, concurso: progresso.concurso, velocidade: progresso.velocidade }
+      : null,
   };
   if (!trazNovidade(local, recebido)) return progresso;
   const { aulas, geral } = mesclar(local, recebido);
@@ -62,6 +72,7 @@ export function aplicarRecebido(progresso, recebido) {
     novo.geralEm = geral.atualizadoEm;
     if (geral.ultima) novo.ultima = geral.ultima;
     if (geral.velocidade) novo.velocidade = geral.velocidade;
+    if (geral.concurso) novo.concurso = geral.concurso;
   }
   return novo;
 }

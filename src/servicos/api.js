@@ -50,9 +50,12 @@ function renovarSePreciso(usado) {
     .catch(() => {}); // um 401 aqui não encerra a sessão: quem decide é a próxima sincronização
 }
 
-/** POST /progresso { aulas, geral } -> { aulas, geral } (o do servidor, já mesclado). */
+/**
+ * POST /progresso?v=2 { aulas, geral } -> { aulas, geral } (o do servidor, já mesclado).
+ * O v=2 pede os ids com concurso ("cgu-2026/1.1.1"); sem ele a API responde como para a 1.2.
+ */
 export async function sincronizarProgresso(corpo, token) {
-  const dados = await enviarJson(`${API_URL}/progresso`, corpo, token);
+  const dados = await enviarJson(`${API_URL}/progresso?v=2`, corpo, token);
   if (token === obterToken()) renovarSePreciso(token);
   return dados;
 }
