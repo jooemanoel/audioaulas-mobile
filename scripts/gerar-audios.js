@@ -25,6 +25,32 @@ const iPasta = args.indexOf("--pasta");
 const pasta = resolve(iPasta >= 0 ? args[iPasta + 1] : join(__dirname, "../../estudos/aulas"));
 const filtros = args.filter((a, i) => !a.startsWith("--") && (iPasta < 0 || i !== iPasta + 1));
 
+// O TXT fica na forma escrita (STF, Spring Boot, JSON), boa para ler junto com o áudio.
+// pronuncia.json, na pasta das aulas, diz como a voz deve falar cada termo
+// ({ "Spring Boot": "Sprín Búti", "STF": "ésse tê éfe" }). A troca vale só para o áudio
+// e não mexe nos títulos de seção (linhas em maiúsculas).
+function carregarPronuncia() {
+  const arquivo = join(pasta, "pronuncia.json");
+  if (!existsSync(arquivo)) return (t) => t;
+  const dic = JSON.parse(readFileSync(arquivo, "utf8"));
+  const fala = new Map();
+  for (const [escrita, falado] of Object.entries(dic)) {
+    fala.set(escrita, falado);
+    // termo em minúscula também vale com inicial maiúscula (início de frase)
+    const inicial = escrita[0].toUpperCase() + escrita.slice(1);
+    if (inicial !== escrita && !fala.has(inicial)) fala.set(inicial, falado[0].toUpperCase() + falado.slice(1));
+  }
+  const termos = [...fala.keys()].sort((a, b) => b.length - a.length);
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(?:${termos.map(esc).join("|")})(?![\\p{L}\\p{N}])`, "gu");
+  const titulo = (l) => /\p{Lu}/u.test(l) && l === l.toUpperCase();
+  return (texto) =>
+    texto
+      .split("\n")
+      .map((linha) => (titulo(linha) ? linha : linha.replace(re, (m) => fala.get(m))))
+      .join("\n");
+}
+
 const escaparXml = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
@@ -96,10 +122,11 @@ async function main() {
     return forcar || !existsSync(mp3) || statSync(mp3).mtimeMs < statSync(join(pasta, f)).mtimeMs;
   });
   console.log(`${txts.length} aula(s) selecionada(s); ${pendentes.length} para gerar. Voz: ${VOZ}.`);
+  const pronunciar = carregarPronuncia();
 
   for (const [n, f] of pendentes.entries()) {
     const inicio = Date.now();
-    const trechos = dividir(readFileSync(join(pasta, f), "utf8"));
+    const trechos = dividir(pronunciar(readFileSync(join(pasta, f), "utf8")));
     console.log(`[${n + 1}/${pendentes.length}] ${f} (${trechos.length} trechos)`);
     const audios = [];
     for (const [i, trecho] of trechos.entries()) {
