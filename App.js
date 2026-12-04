@@ -1,5 +1,7 @@
-// Componente raiz: escolha do concurso → lista de aulas ↔ tela da aula, com um mini player na lista.
+// Componente raiz: escolha do concurso → lista de aulas ↔ tela da aula, com um mini player no rodapé.
 // O player fica aqui (e não na tela da aula) para o áudio continuar ao voltar para a lista.
+// Na tela da aula, o mini player aparece quando o player da própria aula sai da vista
+// (ao rolar o texto) ou quando o áudio que toca é de outra aula.
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
@@ -50,6 +52,9 @@ function Aplicativo() {
   const [atualizando, setAtualizando] = useState(false);
   const [mensagem, setMensagem] = useState(null);
   const [escolhendo, setEscolhendo] = useState(false);
+  // A tela da aula avisa se o player dela está visível; o pedido de topo rola a aula até ele.
+  const [playerNaTela, setPlayerNaTela] = useState(false);
+  const [pedidoTopo, setPedidoTopo] = useState(0);
   const { progresso, atualizarAula, atualizarGeral, transformar } = useProgresso();
 
   // Concurso atual: o escolhido (sincronizado com a conta) ou, se só existe um, ele.
@@ -174,6 +179,18 @@ function Aplicativo() {
     arquivosMudaram();
   }
 
+  function abrirAula(a) {
+    setMensagem(null);
+    setPlayerNaTela(false);
+    setAberta(a.id);
+    // Aulas com áudio viram "a última" ao tocar; as em texto, ao abrir.
+    if (soTexto(a) && progresso.ultima !== a.id) atualizarGeral({ ultima: a.id });
+  }
+
+  // Próxima aula na ordem da lista (a aula aberta pode ser de outro concurso: aí não há).
+  const indiceAberta = aula ? aulas.findIndex((a) => a.id === aula.id) : -1;
+  const proxima = indiceAberta >= 0 ? (aulas[indiceAberta + 1] ?? null) : null;
+
   function marcarConcluida(a, concluida) {
     atualizarAula(a.id, concluida ? { concluida: true } : { concluida: false, posicao: 0, paragrafo: 0 });
   }
@@ -217,6 +234,10 @@ function Aplicativo() {
             reprodutor={reprodutor}
             downloads={downloads}
             aoConcluida={(c) => marcarConcluida(aula, c)}
+            proxima={proxima}
+            aoProxima={() => abrirAula(proxima)}
+            aoPlayerVisivel={setPlayerNaTela}
+            pedidoTopo={pedidoTopo}
             aoExcluirAudio={() => excluirAudioDa(aula)}
           />
         ) : !catalogo ? (
@@ -233,18 +254,20 @@ function Aplicativo() {
             atualizando={atualizando}
             mensagem={mensagem}
             espaco={espaco}
-            aoAbrir={(a) => {
-              setMensagem(null);
-              setAberta(a.id);
-              // Aulas com áudio viram "a última" ao tocar; as em texto, ao abrir.
-              if (soTexto(a) && progresso.ultima !== a.id) atualizarGeral({ ultima: a.id });
-            }}
+            aoAbrir={abrirAula}
             aoAtualizar={atualizarManual}
             aoExcluirTodos={excluirTodos}
           />
         )}
       </View>
-      {!aula && !telaLogin && !telaConcursos && atual ? <MiniPlayer reprodutor={reprodutor} aoAbrir={() => setAberta(atual.aula.id)} /> : null}
+      {!telaLogin && !telaConcursos && atual && !(aula && playerNaTela) ? (
+        <MiniPlayer
+          reprodutor={reprodutor}
+          // Na própria aula, tocar no título rola de volta até o player completo.
+          aoAbrir={aula?.id === atual.aula.id ? () => setPedidoTopo((n) => n + 1) : () => abrirAula(atual.aula)}
+          rotuloAbrir={aula?.id === atual.aula.id ? "Ir para o player da aula" : "Abrir a aula"}
+        />
+      ) : null}
     </View>
   );
 }
@@ -265,7 +288,7 @@ function SemCatalogo({ concurso, mensagem, atualizando, aoAtualizar, aoTrocar })
   );
 }
 
-function MiniPlayer({ reprodutor, aoAbrir }) {
+function MiniPlayer({ reprodutor, aoAbrir, rotuloAbrir }) {
   const { e, cores } = useEstilos();
   const { atual, status, voz } = reprodutor;
   const audio = atual.modo === "audio";
@@ -275,7 +298,7 @@ function MiniPlayer({ reprodutor, aoAbrir }) {
     : `Voz do aparelho · parágrafo ${voz.indice + 1} de ${voz.paragrafos.length}`;
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 12, padding: 12, borderTopWidth: 1, borderColor: cores.borda, backgroundColor: cores.superficie }}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Abrir a aula" onPress={aoAbrir} style={{ flex: 1 }}>
+      <Pressable accessibilityRole="button" accessibilityLabel={rotuloAbrir} onPress={aoAbrir} style={{ flex: 1 }}>
         <Text style={[e.texto, { fontWeight: "700" }]} numberOfLines={1}>
           {rotuloItem(atual.aula)} · {atual.aula.titulo}
         </Text>

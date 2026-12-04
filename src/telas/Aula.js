@@ -1,6 +1,7 @@
 // Tela de uma aula: player do MP3 (se baixado) ou leitura com a voz do aparelho, e o texto.
 // Aulas só em texto formatado (aula.md, sem áudio) têm a tela AulaTexto.
-import { useEffect, useMemo, useRef, useState } from "react";
+// No fim das duas, o botão da próxima aula da lista.
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Pressable, ScrollView, Text, View } from "react-native";
 import Resumo from "../componentes/Resumo";
 import { BarraPosicao, Botao, Mensagem, Opcoes, Progresso } from "../componentes/basicos";
@@ -15,7 +16,7 @@ export default function Aula(props) {
   return soTexto(props.aula) ? <AulaTexto {...props} /> : <AulaComAudio {...props} />;
 }
 
-function AulaTexto({ aula, grupos, p, aoConcluida }) {
+function AulaTexto({ aula, grupos, p, aoConcluida, proxima, aoProxima }) {
   const { e, cores } = useEstilos();
   const [texto, setTexto] = useState(null);
   const [erro, setErro] = useState(null);
@@ -56,11 +57,12 @@ function AulaTexto({ aula, grupos, p, aoConcluida }) {
           <View style={[e.linha, { marginTop: 24 }]}>{botaoConcluida}</View>
         </>
       )}
+      <ProximaAula aula={proxima} aoTocar={aoProxima} />
     </ScrollView>
   );
 }
 
-function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConcluida, aoExcluirAudio }) {
+function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConcluida, aoExcluirAudio, proxima, aoProxima, aoPlayerVisivel, pedidoTopo }) {
   const { e, cores } = useEstilos();
   const [texto, setTexto] = useState(null);
   const [erroTexto, setErroTexto] = useState(null);
@@ -138,17 +140,35 @@ function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConc
     if (indiceVoz == null || y == null || !reprodutor.voz.falando) return;
     rolagem.current?.scrollTo({ y: Math.max(0, yTexto.current + y - 160), animated: true });
   }, [indiceVoz, reprodutor.voz.falando]);
+
+  // Avisa o App se o player desta aula está visível. Quando não está (rolou o texto
+  // ou outra aula está tocando), o App mostra o mini player no rodapé.
+  const [rolado, setRolado] = useState(0);
+  const [fimPlayer, setFimPlayer] = useState(null);
+  // Logo ao abrir, a aula ainda não virou a ativa nem o player foi medido: conta como
+  // visível se ela vai assumir o player, para o mini player não piscar no rodapé.
+  const [vaiAtivar] = useState(!outraTocando);
+  const playerVisivel = (ativa || (vaiAtivar && (temAudio || modoVoz))) && (fimPlayer == null || rolado < fimPlayer - 24);
+  useLayoutEffect(() => {
+    aoPlayerVisivel?.(playerVisivel);
+  }, [playerVisivel, aoPlayerVisivel]);
+  // Tocar no mini player desta aula volta ao topo, onde estão os controles completos.
+  useEffect(() => {
+    if (pedidoTopo) rolagem.current?.scrollTo({ y: 0, animated: true });
+  }, [pedidoTopo]);
+
   const fracaoDownload = downloads.fracoes[aula.id];
   const naFila = downloads.fila.includes(aula.id);
 
   return (
-    <ScrollView ref={rolagem} contentContainerStyle={e.pagina}>
+    <ScrollView ref={rolagem} contentContainerStyle={e.pagina} scrollEventThrottle={100} onScroll={(ev) => setRolado(ev.nativeEvent.contentOffset.y)}>
       <Text style={[e.textoSuave, { fontWeight: "700" }]}>
         {rotuloItem(aula)} · {grupos[aula.secao] ?? ""}
       </Text>
       <Text style={e.titulo}>{aula.titulo}</Text>
       {p?.concluida ? <Text style={[e.textoSuave, { color: cores.certo, fontWeight: "700" }]}>✓ Concluída</Text> : null}
 
+      <View onLayout={(ev) => setFimPlayer(ev.nativeEvent.layout.y + ev.nativeEvent.layout.height)}>
       {temAudio ? (
         <PlayerAudio reprodutor={reprodutor} ativa={ativa} aoAtivar={() => abrirAudio(aula, { tocar: true })} />
       ) : modoVoz ? (
@@ -169,6 +189,7 @@ function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConc
           <Botao secundario titulo="Ouvir agora com a voz do aparelho" onPress={() => setUsarVoz(true)} />
         </View>
       )}
+      </View>
       {downloads.erro ? <Mensagem>{downloads.erro}</Mensagem> : null}
       {situacao === "desatualizada" && fracaoDownload == null ? (
         <View style={{ marginTop: 10 }}>
@@ -228,6 +249,7 @@ function AulaComAudio({ aula, grupos, situacao, p, reprodutor, downloads, aoConc
           <Texto pars={pars} atual={indiceVoz} aoTocar={modoVoz ? reprodutor.irParaParagrafo : null} posicoes={yParagrafos} />
         </View>
       ) : null}
+      <ProximaAula aula={proxima} aoTocar={aoProxima} />
     </ScrollView>
   );
 }
@@ -306,6 +328,28 @@ function PlayerVoz({ reprodutor, ativa, pars, carregando, aoAtivar }) {
         rotuloAvancar="Próximo ⏭"
       />
     </View>
+  );
+}
+
+/** Cartão no fim da aula que abre a próxima da lista. */
+function ProximaAula({ aula, aoTocar }) {
+  const { e, cores } = useEstilos();
+  if (!aula) return null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Próxima aula: ${rotuloItem(aula)}, ${aula.titulo}`}
+      onPress={aoTocar}
+      style={({ pressed }) => [e.cartao, { marginTop: 28, flexDirection: "row", alignItems: "center", gap: 10, borderColor: cores.destaque, opacity: pressed ? 0.8 : 1 }]}
+    >
+      <View style={{ flex: 1 }}>
+        <Text style={[e.textoSuave, { color: cores.destaque, fontWeight: "700" }]}>PRÓXIMA AULA</Text>
+        <Text style={[e.texto, { fontWeight: "700" }]} numberOfLines={2}>
+          {rotuloItem(aula)} · {aula.titulo}
+        </Text>
+      </View>
+      <Text style={[e.texto, { fontSize: 26, color: cores.destaque }]}>›</Text>
+    </Pressable>
   );
 }
 
